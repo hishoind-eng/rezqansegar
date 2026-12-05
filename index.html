@@ -1,0 +1,3475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Rezqan Segar — Farm Fresh Beef from Our Own Farm</title>
+    <meta name="description"
+        content="Rezqan Segar: farm fresh beef, premium quality, trusted source. Fresh beef and cattle supply direct from our own farm in Malaysia.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon"
+        href="data:image/svg+xml;<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22><text y=%229%22 font-size=%229%22>🐂</text></svg>">
+
+    <style>
+        :root {
+            /* Brand colours taken from the Rezqan Segar logo */
+            --navy: #0F3557;
+            /* main brand colour */
+            --navy2: #0A2540;
+            /* darker navy for bars / footer */
+            --red: #D62B20;
+            /* buttons, highlights, badges */
+            --cream: #F4ECCB;
+            /* accents on dark backgrounds */
+            --bg: #FBF8F0;
+            /* page background */
+            --ink: #12263A;
+            /* body text */
+            --line: #E6DFCB;
+            /* borders */
+            --soft: #F3EFE3;
+            /* hover / soft fills */
+
+            --font-body: Georgia, 'Times New Roman', serif;
+            --font-ui: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            --nav-h: 78px;
+            /* navbar height (shrinks on scroll, see navbar.css) */
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font: 16px/1.6 var(--font-body);
+            background: var(--bg);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: 0;
+            background: none;
+            color: inherit;
+            font-size: 1rem;
+        }
+
+        h1,
+        h2,
+        h3,
+        nav,
+        button {
+            font-family: var(--font-ui);
+        }
+
+        /* Visible keyboard focus for accessibility */
+        :focus-visible {
+            outline: 3px solid var(--red);
+            outline-offset: 2px;
+        }
+
+        /* Centred content container used by every section */
+        .wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Shared pill buttons */
+        .btn {
+            display: inline-block;
+            padding: 13px 26px;
+            border-radius: 999px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            font-size: .85rem;
+            transition: .25s;
+        }
+
+        .btn--red {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .btn--red:hover {
+            background: #b3200f;
+            transform: translateY(-2px);
+        }
+
+        .btn--ghost {
+            border: 2px solid currentColor;
+        }
+
+        .btn--ghost:hover {
+            background: #ffffff33;
+            transform: translateY(-2px);
+        }
+
+        /* Respect users who prefer less motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* =========================================================
+                    TOP BAR — slim location / contact strip above the navbar
+        ========================================================= */
+        .topbar {
+            background: var(--navy2);
+            color: #e9e4d0;
+            font: .78rem Arial, sans-serif;
+            padding: 7px 0;
+        }
+
+        .topbar__inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .topbar__info {
+            display: flex;
+            gap: 8px;
+        }
+
+        .topbar__info a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* On phones keep only the location to stay clean */
+        @media (max-width: 860px) {
+            .topbar__info {
+                display: none;
+            }
+        }
+
+        /* =========================================================
+                    NAVIGATION BAR — sticky header: logo | menu | icons
+        ========================================================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            justify-content: space-around;
+            z-index: 50;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            transition: box-shadow .3s;
+        }
+
+        .navbar.is-scrolled {
+            box-shadow: 0 6px 22px #0f355722;
+        }
+
+        /* class added by navbar.js */
+
+        .navbar__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            height: var(--nav-h);
+            transition: height .3s;
+        }
+
+        .navbar.is-scrolled .navbar__inner {
+            height: 62px;
+        }
+
+        /* header shrinks on scroll */
+
+        /* Logo: fades/slides in on load, shrinks on scroll */
+        .navbar__logo img {
+            height: 58px;
+            display: block;
+            transition: height .3s;
+            animation: logoIn .8s both;
+        }
+
+        .navbar.is-scrolled .navbar__logo img {
+            height: 46px;
+        }
+
+        @keyframes logoIn {
+            from {
+                opacity: 0;
+                transform: translateX(-14px);
+            }
+        }
+
+        /* Desktop menu with animated red underline */
+        .navbar__menu {
+            display: flex;
+            gap: 26px;
+        }
+
+        .navbar__menu a {
+            position: relative;
+            padding: 6px 0;
+            font-weight: 700;
+            font-size: .9rem;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--navy);
+        }
+
+        .navbar__menu a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 2px;
+            width: 0;
+            background: var(--red);
+            transition: width .3s;
+        }
+
+        .navbar__menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Right-hand icon buttons */
+        .navbar__icons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .icon-btn {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 1.15rem;
+            color: var(--navy);
+            transition: .2s;
+        }
+
+        .icon-btn:hover {
+            background: var(--soft);
+            transform: scale(1.1);
+        }
+
+        /* Count badge on wishlist / cart *
+        .badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            min-width: 18px;
+            height: 18px;
+            line-height: 18px;
+            border-radius: 99px;
+            background: var(--red);
+            color: #fff;
+            font: 700 .65rem Arial;
+            text-align: center;
+        }
+
+        .badge.bump {
+            animation: bump .35s;
+        }
+
+        /* micro-animation when count changes *
+        @keyframes bump {
+            50% {
+                transform: scale(1.5);
+            }
+        }--*/
+
+        .navbar__burger {
+            display: none;
+        }
+
+        /* Tablet / mobile: hide menu + extra icons, show hamburger (menu moves to the sidebar) */
+        @media (max-width: 860px) {
+
+            .navbar__menu,
+            .icon-btn--desk {
+                display: none;
+            }
+
+            .navbar__burger {
+                display: block;
+            }
+        }
+
+        /* =========================================================
+   SIDEBAR — off-canvas mobile menu (logo, links, icons)
+   ========================================================= */
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: #0a2540b0;
+            z-index: 90;
+        }
+
+        .sidebar-overlay[hidden] {
+            display: none;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            width: min(320px, 86vw);
+            height: 100%;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            transform: translateX(-105%);
+            transition: transform .35s ease;
+            box-shadow: 10px 0 40px #0005;
+        }
+
+        .sidebar.is-open {
+            transform: translateX(0);
+        }
+
+        /* class toggled by sidebar.js */
+
+        .sidebar__head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .sidebar__logo img {
+            height: 50px;
+            display: block;
+        }
+
+        .sidebar__close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--soft);
+            font-size: 1.6rem;
+        }
+
+        /* Menu links */
+        .sidebar__menu {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar__menu a {
+            padding: 14px 6px;
+            border-bottom: 1px solid var(--line);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--navy);
+            transition: .2s;
+        }
+
+        .sidebar__menu a:hover {
+            color: var(--red);
+            padding-left: 14px;
+        }
+
+        /* Icon shortcuts at the bottom *
+        .sidebar__icons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding-top: 16px;
+        }
+
+        .sidebar__icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 12px 4px;
+            border-radius: 14px;
+            background: #fff;
+            border: 1px solid var(--line);
+            font-size: 1.3rem;
+            color: var(--navy);
+        }
+
+        .sidebar__icon span {
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .sidebar__icon:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        body.no-scroll {
+            overflow: hidden;
+        }--->
+
+        /*--search*/
+        /* =========================================================
+   SEARCH BOX + CATEGORY OVERLAY
+   .search      the pill input that overlaps the bottom of the hero
+   .cats        full-screen category picker with image tiles
+   ========================================================= */
+        .search {
+            max-width: 680px;
+            margin: -28px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* negative margin = overlap hero */
+        .search input {
+            width: 100%;
+            padding: 18px 26px;
+            border: 2px solid var(--navy);
+            border-radius: 999px;
+            background: #fff;
+            color: #12263A;
+            font-size: 1rem;
+            box-shadow: 0 10px 30px #0f355733;
+            transition: .3s;
+        }
+
+        .search input:focus {
+            border-color: var(--red);
+            box-shadow: 0 14px 40px #d62b2044;
+        }
+
+        .cats {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            display: none;
+            overflow: auto;
+            padding: 90px 20px 30px;
+            background: #0a2540ee;
+        }
+
+        .cats.is-open {
+            display: block;
+        }
+
+        /* toggled by search.js */
+        .cats__close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #fff;
+            font-size: 1.7rem;
+            color: var(--navy);
+        }
+
+        .cats__grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        /* One category tile: image on top, name + short description below */
+        .cat {
+            background: #fff;
+            color: var(--ink);
+            border-radius: 16px;
+            overflow: hidden;
+            text-align: left;
+            transition: .25s;
+        }
+
+        .cat:hover,
+        .cat:focus-visible {
+            transform: translateY(-5px);
+        }
+
+        .cat__img {
+            height: 100px;
+            background: var(--soft);
+        }
+
+        .cat__img img,
+        .cat__img svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .cat__body {
+            padding: 10px 14px 14px;
+        }
+
+        .cat__name {
+            display: block;
+            font: 700 .95rem Arial, sans-serif;
+            color: var(--navy);
+        }
+
+        .cat__desc {
+            color: var(--mute);
+            font: .78rem Arial, sans-serif;
+        }
+
+        /*about*/
+        /* =========================================================
+   ABOUT US — premium layout
+   1. Section + background   2. Image collage   3. Text & values
+   4. Vision / Mission cards 5. Brand banner    6. Scroll-reveal animation
+   7. Responsive (1500+ / 1100 / 860 / 600 / 400)
+   ========================================================= */
+
+        /* ---------- 1. Section + soft decorative glow ---------- */
+        .about {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(60px, 9vw, 110px) 0;
+            background: var(--bg);
+        }
+
+        .about__glow {
+            position: absolute;
+            top: -160px;
+            right: -160px;
+            width: 460px;
+            height: 460px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #d62b2018, transparent 70%);
+            pointer-events: none;
+        }
+
+        .about__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(36px, 7vw, 90px);
+            align-items: center;
+        }
+
+        /* ---------- 2. Image collage ---------- */
+        .about__media {
+            position: relative;
+            padding: 0 0 12% 0;
+            max-width: 560px;
+            width: 100%;
+        }
+
+        .about__img {
+            position: relative;
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--navy2), var(--navy));
+            box-shadow: 0 24px 50px #0f355733;
+        }
+
+        .about__img img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .about__img:hover img {
+            transform: scale(1.06);
+        }
+
+        /* gentle zoom on hover */
+        .about__img--main {
+            width: 78%;
+            aspect-ratio: 4 / 5;
+            border-radius: 28px;
+            z-index: 1;
+        }
+
+        .about__img--second {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 50%;
+            aspect-ratio: 1;
+            border-radius: 24px;
+            border: 8px solid var(--bg);
+            z-index: 2;
+        }
+
+        /* Placeholder shown when a photo file is missing (class added by about.js) */
+        .about__img.is-fallback img {
+            display: none;
+        }
+
+        .about__img.is-fallback::after {
+            content: "🐂";
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            font-size: 3rem;
+            opacity: .85;
+        }
+
+        /* Red outlined frame behind the main photo (moves slightly on scroll) */
+        .about__shape {
+            position: absolute;
+            top: -18px;
+            left: -18px;
+            width: 62%;
+            aspect-ratio: 4 / 5;
+            border: 3px solid var(--red);
+            border-radius: 34px;
+            transform: translateY(var(--py, 0px));
+            transition: transform .2s linear;
+            z-index: 0;
+        }
+
+        /* Floating badge */
+        .about__badge {
+            position: absolute;
+            top: 9%;
+            right: 2%;
+            z-index: 3;
+            display: grid;
+            text-align: center;
+            gap: 2px;
+            padding: 16px 20px;
+            border-radius: 20px;
+            background: var(--navy);
+            color: var(--cream);
+            box-shadow: 0 14px 34px #0f355755;
+            font-family: Arial, sans-serif;
+            border-bottom: 4px solid var(--red);
+        }
+
+        .about__badge strong {
+            font: 700 1.05rem 'Franklin Gothic Medium', Arial, sans-serif;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .about__badge span {
+            font-size: .72rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            opacity: .85;
+        }
+
+        .about__badge.is-visible {
+            animation: floaty 4.5s ease-in-out 1s infinite;
+        }
+
+        @keyframes floaty {
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ---------- 3. Text & values ---------- */
+        .about__title {
+            font-size: clamp(1.9rem, 4.2vw, 3rem);
+        }
+
+        .about__title span {
+            color: var(--red);
+        }
+
+        .about__rule {
+            display: block;
+            width: 0;
+            height: 4px;
+            margin: 18px 0 8px;
+            border-radius: 4px;
+            background: var(--red);
+            transition: width .9s .3s ease;
+        }
+
+        .about__rule.is-visible {
+            width: 72px;
+        }
+
+        /* underline grows in */
+        .about__text .lead {
+            max-width: 560px;
+            font-size: 1.1rem;
+            color: var(--ink);
+        }
+
+        .about__para {
+            max-width: 560px;
+            margin-top: 10px;
+            color: var(--mute);
+        }
+
+        .about__values {
+            list-style: none;
+            padding: 0;
+            margin: 26px 0 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            max-width: 560px;
+        }
+
+        .about__values li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            font: 700 .9rem 'Franklin Gothic Medium', Arial, sans-serif;
+            color: var(--navy);
+            letter-spacing: .02em;
+            transition: transform .3s, box-shadow .3s, border-color .3s;
+        }
+
+        .about__values li:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px #0f355722;
+            border-color: var(--red);
+        }
+
+        .about__ico {
+            flex: none;
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--cream);
+            font-size: 1.1rem;
+        }
+
+        /* ---------- 4. Vision / Mission cards ---------- */
+        .about__cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: clamp(48px, 7vw, 84px);
+        }
+
+        .about__card {
+            position: relative;
+            padding: 34px 32px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            border-top: 5px solid var(--red);
+            transition: transform .35s, box-shadow .35s;
+        }
+
+        .about__card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 44px #0f355722;
+        }
+
+        .about__card-ico {
+            display: grid;
+            place-items: center;
+            width: 54px;
+            height: 54px;
+            margin-bottom: 14px;
+            border-radius: 16px;
+            background: var(--navy);
+            font-size: 1.5rem;
+        }
+
+        .about__card h3 {
+            color: var(--navy);
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .about__card p {
+            color: var(--mute);
+        }
+
+        /* ---------- 5. Brand message banner ---------- */
+        .about__banner {
+            margin-top: 24px;
+            padding: clamp(28px, 5vw, 48px) 24px;
+            text-align: center;
+            border-radius: 28px;
+            color: var(--cream);
+            background: repeating-linear-gradient(115deg, #ffffff08 0 2px, transparent 2px 14px), linear-gradient(135deg, var(--navy2), var(--navy));
+        }
+
+        .about__banner-text {
+            font: 700 clamp(1.3rem, 3.6vw, 2.4rem)/1.2 'Franklin Gothic Medium', Arial, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+
+        .about__banner-text span {
+            color: #fff;
+            background: var(--red);
+            padding: 0 .35em;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        /* ---------- 6. Scroll-reveal (the .js class is added by about.js, so content is never hidden without JavaScript) ---------- */
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+            transition-delay: var(--delay, 0ms);
+        }
+
+        .js .reveal--left {
+            transform: translateX(-40px);
+        }
+
+        .js .reveal--up {
+            transform: translateY(40px);
+        }
+
+        .js .reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .js .about__card.reveal.is-visible,
+        .js .about__values li.reveal.is-visible {
+            transition-delay: var(--delay, 0ms), var(--delay, 0ms);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .js .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            .about__badge.is-visible {
+                animation: none;
+            }
+
+            .about__rule {
+                width: 72px;
+            }
+        }
+
+        /* ---------- 7. Responsive ---------- */
+        @media (min-width: 1500px) {
+            .about .wrap {
+                max-width: 1320px;
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .about__card {
+                padding: 28px 24px;
+            }
+
+            .about__badge {
+                padding: 13px 16px;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .about__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about__media {
+                margin: 0 auto;
+                max-width: 480px;
+            }
+
+            /* collage first, centred */
+            .about__text {
+                text-align: left;
+            }
+
+            .about__shape {
+                top: -12px;
+                left: -12px;
+            }
+
+            .about__cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .about__media {
+                max-width: 100%;
+                padding-right: 4px;
+            }
+
+            .about__img--second {
+                border-width: 6px;
+                border-radius: 20px;
+            }
+
+            .about__img--main {
+                border-radius: 22px;
+            }
+
+            .about__badge {
+                top: 6%;
+                right: 0;
+                padding: 10px 14px;
+                border-radius: 16px;
+            }
+
+            .about__badge strong {
+                font-size: .9rem;
+            }
+
+            .about__values {
+                grid-template-columns: 1fr;
+            }
+
+            .about__cta {
+                display: block;
+                text-align: center;
+            }
+
+            .about__card {
+                padding: 24px 20px;
+                border-radius: 20px;
+            }
+
+            .about__banner {
+                border-radius: 22px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .about__title {
+                font-size: 1.75rem;
+            }
+
+            .about__text .lead {
+                font-size: 1rem;
+            }
+
+            .about__badge span {
+                display: none;
+            }
+
+            .about__banner-text span {
+                white-space: normal;
+            }
+        }
+
+        /*--add to cart section-*/
+        /* =========================================================
+   FRESH BEEF COLLECTION — styles for the whole section
+   Sections in this file:
+   1. Design tokens   2. Section layout   3. Filter panel
+   4. Product cards   5. Sold-out state   6. Toasts   7. Responsive
+   ========================================================= *
+
+        /* ---------- 2. Section layout ---------- */
+        .shop-section {
+            background: var(--soft);
+            padding: 72px 0;
+        }
+
+        .shop-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .shop-eyebrow {
+            color: var(--red);
+            font: 700 .8rem/1 Arial, sans-serif;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .shop-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .shop-bar h2 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            color: var(--navy);
+            text-transform: uppercase;
+            line-height: 1.15;
+        }
+
+        .shop-bar__right {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .shop-count {
+            color: var(--mute);
+            font-size: .9rem;
+        }
+
+        .shop-layout {
+            display: flex;
+            gap: 26px;
+            align-items: flex-start;
+            margin-top: 30px;
+        }
+
+        /* Shared pill buttons */
+        .shop-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: .82rem;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            text-align: center;
+            transition: .25s;
+        }
+
+        .shop-btn--red {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .shop-btn--red:hover {
+            background: #b3200f;
+            transform: translateY(-2px);
+        }
+
+        .shop-btn--navy {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .shop-btn--navy:hover {
+            background: var(--navy2);
+            transform: translateY(-2px);
+        }
+
+        .shop-btn--ghost {
+            border: 2px solid var(--navy);
+            color: var(--navy);
+            width: 100%;
+            margin-top: 18px;
+            padding: 9px;
+        }
+
+        .shop-btn--ghost:hover {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        /* ---------- 3. Filter panel: sticky card that collapses smoothly ---------- */
+        .filters {
+            width: 270px;
+            flex: none;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 22px;
+            position: sticky;
+            top: 90px;
+            overflow: hidden;
+            transition: width .35s, padding .35s, opacity .3s, margin .35s;
+        }
+
+        .filters.is-hidden {
+            width: 0;
+            padding-left: 0;
+            padding-right: 0;
+            opacity: 0;
+            border-width: 0;
+            margin-right: -26px;
+            pointer-events: none;
+        }
+
+        .filters h3 {
+            font-size: .8rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--red);
+            margin: 18px 0 8px;
+        }
+
+        .filters h3:first-child {
+            margin-top: 0;
+        }
+
+        .filters label {
+            display: flex;
+            gap: 8px;
+            font-size: .92rem;
+            padding: 3px 0;
+            white-space: nowrap;
+        }
+
+        .filters select,
+        .filters input[type=number] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--ink);
+        }
+
+        .filters__row {
+            display: flex;
+            gap: 6px;
+        }
+
+        /* ---------- 4. Product grid + cards ---------- */
+        .product-grid {
+            flex: 1;
+            min-width: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 36px #0f355722;
+        }
+
+        .card__img {
+            position: relative;
+            aspect-ratio: 4/3;
+            background: var(--soft);
+            cursor: pointer;
+        }
+
+        .card__img svg,
+        .card__img img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* photos fill the 4:3 box, cropped neatly */
+        .card__img img {
+            transition: transform .5s;
+        }
+
+        .card:hover .card__img img {
+            transform: scale(1.05);
+        }
+
+        /* gentle zoom on hover */
+        .card__body {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+            padding: 14px 16px 18px;
+        }
+
+        .card__name {
+            font-size: 1rem;
+            color: var(--navy);
+        }
+
+        .card__meta {
+            color: var(--mute);
+            font: .82rem Arial, sans-serif;
+        }
+
+        .card__rating {
+            color: #E0A100;
+            letter-spacing: 2px;
+            font-size: .9rem;
+        }
+
+        .card__rating small {
+            color: var(--mute);
+            letter-spacing: 0;
+            font: .82rem Arial, sans-serif;
+        }
+
+        .card__price {
+            font: 700 1.2rem Arial, sans-serif;
+            color: var(--red);
+        }
+
+        .card__actions {
+            margin-top: auto;
+            padding-top: 10px;
+            display: flex;
+        }
+
+        .card__actions .shop-btn {
+            flex: 1;
+        }
+
+        /* Wishlist heart (top-right of image) with pop animation */
+        .heart {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 3;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--red);
+            font-size: 1.1rem;
+            box-shadow: 0 3px 10px #0003;
+            transition: .2s;
+        }
+
+        .heart:hover {
+            transform: scale(1.15);
+        }
+
+        .heart.is-on {
+            animation: pop .45s;
+        }
+
+        @keyframes pop {
+            40% {
+                transform: scale(1.5);
+            }
+        }
+
+        /* Quick View pill slides up on hover */
+        .quickview {
+            position: absolute;
+            left: 50%;
+            bottom: 10px;
+            z-index: 3;
+            transform: translate(-50%, 10px);
+            opacity: 0;
+            background: #fff;
+            color: var(--navy);
+            padding: 7px 16px;
+            border-radius: 99px;
+            font: 700 .75rem Arial, sans-serif;
+            transition: .25s;
+        }
+
+        .card:hover .quickview {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* ---------- 5. Sold-out state: dark overlay + muted text ---------- */
+        .card.is-soldout .card__img::after {
+            content: "SOLD OUT";
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            background: #0a1018d9;
+            color: #fff;
+            font: 700 1.1rem Arial, sans-serif;
+            letter-spacing: .25em;
+        }
+
+        .card.is-soldout .card__name,
+        .card.is-soldout .card__price {
+            color: var(--mute);
+        }
+
+        .empty {
+            grid-column: 1/-1;
+            text-align: center;
+            color: var(--mute);
+            padding: 50px 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Loading skeleton shown for a moment before products appear */
+        .skeleton {
+            height: 300px;
+            border-radius: 20px;
+            background: linear-gradient(90deg, var(--soft) 25%, var(--line) 50%, var(--soft) 75%);
+            background-size: 200%;
+            animation: shimmer 1.2s infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: -200%;
+            }
+        }
+
+        /* ---------- 6. Toast notifications ---------- */
+        .toasts {
+            position: fixed;
+            left: 50%;
+            bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%);
+            z-index: 120;
+            display: grid;
+            gap: 8px;
+        }
+
+        .toast {
+            background: var(--navy);
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 99px;
+            font: .9rem Arial, sans-serif;
+            box-shadow: 0 8px 24px #0005;
+            animation: rise .3s;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+        }
+
+        /* ---------- 7. Responsive ---------- */
+        @media (max-width: 860px) {
+            .shop-section {
+                padding: 52px 0;
+            }
+
+            .shop-layout {
+                flex-direction: column;
+            }
+
+            .filters {
+                width: 100%;
+                position: static;
+            }
+
+            .filters.is-hidden {
+                width: 100%;
+                height: 0;
+                padding: 0;
+                margin: 0;
+            }
+
+            .quickview {
+                display: none;
+            }
+
+            /* no hover on touch screens */
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /*--cta--*/
+
+        /* BEEF QUALITY SECTION */
+        .beef-quality-section {
+            width: 100%;
+            padding: 35px 0;
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        .beef-quality-section .container-fluid {
+            padding: 0 5%;
+        }
+
+        .beef-image {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .beef-image img {
+            width: 85%;
+            height: 410px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .beef-content {
+            width: 100%;
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        .beef-content h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #222222;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: #e51c23;
+            margin-bottom: 25px;
+        }
+
+        .beef-content h3 {
+            font-size: 21px;
+            font-weight: 700;
+            color: #222222;
+            margin-bottom: 12px;
+        }
+
+        .beef-content h4 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #e51c23;
+            margin-bottom: 22px;
+        }
+
+        .description {
+            font-size: 15px;
+            line-height: 1.9;
+            color: #333333;
+            margin-bottom: 5px;
+        }
+
+        .highlight-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: #e51c23;
+            margin-bottom: 17px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--red);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 999px;
+            transition: .25s;
+        }
+
+        .cta-btn:hover {
+            background: #e51c23;
+            color: #ffffff;
+        }
+
+        /* TABLET */
+        @media (max-width: 991px) {
+            .beef-image img {
+                width: 95%;
+                height: 350px;
+            }
+
+            .beef-content h2 {
+                font-size: 24px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 767px) {
+            .beef-quality-section {
+                padding: 25px 0;
+            }
+
+            .beef-quality-section .container-fluid {
+                padding: 0 15px;
+            }
+
+            .beef-image img {
+                width: 90%;
+                height: 300px;
+                margin-bottom: 25px;
+            }
+
+            .beef-content {
+                padding: 0 10px;
+            }
+
+            .beef-content h2 {
+                font-size: 23px;
+            }
+
+            .beef-content h3 {
+                font-size: 19px;
+            }
+
+            .description {
+                font-size: 14px;
+                line-height: 1.7;
+            }
+        }
+        footer {
+            background: var(--navy2);
+            color: #cfd9e4;
+            padding: 56px 0 24px;
+            font: .92rem Arial
+        }
+
+        footer .g {
+            display: grid;
+            grid-template-columns: 1.6fr repeat(4, 1fr);
+            gap: 28px
+        }
+
+        footer h4 {
+            color: #fff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            font-size: .8rem
+        }
+
+        footer a {
+            display: block;
+            padding: 3px 0;
+            opacity: .85
+        }
+
+        footer a:hover {
+            opacity: 1;
+            color: #fff
+        }
+
+        footer .logo2 {
+            background: #fff;
+            border-radius: 12px;
+            padding: 6px 10px;
+            display: inline-block;
+            margin-bottom: 12px
+        }
+
+        footer .logo2 img {
+            height: 54px;
+            display: block
+        }
+
+        footer .bt {
+            border-top: 1px solid #ffffff22;
+            margin-top: 30px;
+            padding-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        footer .bt a {
+            display: inline;
+            margin-left: 14px
+        }
+
+        @media(max-width:860px) {
+            footer .g {
+                grid-template-columns: 1fr 1fr
+            }
+
+            footer .g>:first-child {
+                grid-column: 1/-1
+            }
+        }
+
+        /* =========================================================
+                              ENHANCEMENTS
+        ========================================================= */
+
+        /* ---------- 1. FIXES ---------- */
+        :root {
+            --card: #fff;
+            --mute: #5E6B78;
+        }
+
+        /* these two variables were used but never defined */
+
+        /* TOP BAR BLUR: .hero-overlay had no positioned parent, so it covered the whole first screen
+        (including the top bar) with a blur. Pin it inside the hero and remove the blur. */
+        .demo-hero {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-overlay {
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            pointer-events: none;
+        }
+
+        .topbar {
+            position: relative;
+            z-index: 60;
+            backdrop-filter: none;
+            filter: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .navbar .badge {
+            padding: 0;
+        }
+
+        /* Bootstrap's .badge padding squeezed the count */
+
+        /* ---------- 2. HERO ANIMATION ---------- */
+        .hero-image {
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            animation: heroReveal 1.4s cubic-bezier(.2, .7, .2, 1) both, heroKen 18s ease-in-out 1.4s infinite alternate;
+            will-change: transform;
+        }
+
+        @keyframes heroReveal {
+            from {
+                opacity: 0;
+                transform: scale(1.12);
+                filter: brightness(.6);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+                filter: none;
+            }
+        }
+
+        @keyframes heroKen {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.07) translateY(-6px);
+            }
+        }
+
+        /* slow cinematic zoom */
+
+        .hero-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            /* light sheen sweeping across */
+            background: linear-gradient(105deg, transparent 40%, #ffffff26 50%, transparent 60%);
+            transform: translateX(-110%);
+            animation: sheen 7s 2.2s infinite;
+        }
+
+        @keyframes sheen {
+            0% {
+                transform: translateX(-110%);
+            }
+
+            30%,
+            100% {
+                transform: translateX(110%);
+            }
+        }
+
+        .hero-spot {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .4s;
+            /* cursor spotlight (see mouse-fx.js) */
+            background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), #ffffff22, transparent 60%);
+        }
+
+        .demo-hero:hover .hero-spot {
+            opacity: 1;
+        }
+
+        /* Button: keeps its centring with the `translate` property so animations never fight it */
+        .hero-btn {
+            transform: none;
+            translate: -50% 0;
+            overflow: hidden;
+            animation: btnIn 1s .9s cubic-bezier(.2, .7, .2, 1) backwards, btnPulse 2.6s 2.2s infinite;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        .hero-btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 30%, #fff6 50%, transparent 70%);
+            transform: translateX(-120%);
+            animation: shine 3.6s 2.6s infinite;
+        }
+
+        @keyframes btnIn {
+            from {
+                opacity: 0;
+                transform: translateY(26px) scale(.9);
+            }
+        }
+
+        @keyframes btnPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 #d62b2066;
+            }
+
+            50% {
+                box-shadow: 0 0 0 14px #d62b2000;
+            }
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-120%);
+            }
+
+            40%,
+            100% {
+                transform: translateX(120%);
+            }
+        }
+
+        /* ---------- 3. MOUSE EFFECTS ---------- */
+        .cursor-dot,
+        .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            margin: -3px 0 0 -3px;
+            background: var(--red);
+        }
+
+        .cursor-ring {
+            width: 36px;
+            height: 36px;
+            margin: -18px 0 0 -18px;
+            border: 2px solid #d62b2088;
+            transition: opacity .3s, width .25s, height .25s, margin .25s, background .25s;
+        }
+
+        .cursor-on .cursor-dot,
+        .cursor-on .cursor-ring {
+            opacity: 1;
+        }
+
+        .cursor-ring.is-hover {
+            width: 56px;
+            height: 56px;
+            margin: -28px 0 0 -28px;
+            background: #d62b2014;
+        }
+
+        .cursor-ring.is-down {
+            width: 24px;
+            height: 24px;
+            margin: -12px 0 0 -12px;
+        }
+
+        @media (hover: none),
+        (pointer: coarse) {
+
+            .cursor-dot,
+            .cursor-ring,
+            .hero-spot {
+                display: none;
+            }
+        }
+
+        .magnetic {
+            translate: var(--mx, 0px) var(--my, 0px);
+            transition: translate .25s ease-out;
+        }
+
+        /* pulled toward the cursor */
+        .hero-btn.magnetic {
+            translate: calc(-50% + var(--mx, 0px)) var(--my, 0px);
+        }
+
+        .btn,
+        .shop-btn,
+        .cta-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: #ffffff66;
+            transform: scale(0);
+            animation: ripple .6s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(1);
+                opacity: 0;
+            }
+        }
+
+        .card.is-tilting {
+            transition: transform .12s ease-out, box-shadow .3s;
+            will-change: transform;
+        }
+
+        /* 3D tilt on product cards */
+
+        /* ---------- 4. QUICK VIEW PAGE (all classes prefixed qv- to avoid Bootstrap clashes) ---------- */
+        .qv {
+            position: fixed;
+            inset: 0;
+            z-index: 130;
+            display: none;
+            background: #0a2540c8;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        .qv.is-open {
+            display: block;
+            animation: qvFade .3s;
+        }
+
+        @keyframes qvFade {
+            from {
+                opacity: 0;
+            }
+        }
+
+        .qv__panel {
+            position: relative;
+            max-width: 1180px;
+            margin: 28px auto;
+            padding: 34px;
+            background: var(--bg);
+            border-radius: 26px;
+            animation: qvUp .45s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        @keyframes qvUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+        }
+
+        .qv__close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            z-index: 5;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--soft);
+            font-size: 1.7rem;
+            transition: .25s;
+        }
+
+        .qv__close:hover {
+            background: var(--red);
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        .qv__crumb {
+            font: .8rem Arial, sans-serif;
+            color: var(--mute);
+            margin-bottom: 18px;
+            padding-right: 50px;
+        }
+
+        .qv__top {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 40px;
+        }
+
+        .qv__main {
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--soft);
+            cursor: zoom-in;
+        }
+
+        .qv__main img,
+        .qv__main svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform .25s;
+        }
+
+        .qv__main.is-zoom img {
+            transform: scale(1.8);
+        }
+
+        .qv__thumbs {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .qv__thumbs button {
+            width: 72px;
+            height: 56px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            padding: 0;
+        }
+
+        .qv__thumbs button.on,
+        .qv__thumbs button:hover {
+            border-color: var(--red);
+        }
+
+        .qv__thumbs img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .qv__cat {
+            color: var(--red);
+            font: 700 .78rem Arial, sans-serif;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .qv__info h2 {
+            font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+            color: var(--navy);
+            text-transform: uppercase;
+            line-height: 1.15;
+            margin: 6px 0 10px;
+        }
+
+        .qv__rate {
+            font: .9rem Arial, sans-serif;
+            color: var(--mute);
+        }
+
+        .qv__rate b {
+            color: #E0A100;
+            letter-spacing: 2px;
+        }
+
+        .qv__rate a {
+            color: var(--red);
+            margin-left: 8px;
+        }
+
+        .qv__price {
+            font: 700 2rem Arial, sans-serif;
+            color: var(--red);
+            margin: 12px 0 2px;
+        }
+
+        .qv__stock {
+            font: 700 .85rem Arial, sans-serif;
+            color: #1a8a4a;
+        }
+
+        .qv__stock.out {
+            color: var(--red);
+        }
+
+        .qv__short {
+            color: var(--mute);
+            margin: 10px 0 14px;
+        }
+
+        .qv__label {
+            font: 700 .8rem Arial, sans-serif;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .qv__chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .qv__chip {
+            padding: 8px 18px;
+            border: 2px solid var(--line);
+            border-radius: 99px;
+            font: 700 .85rem Arial, sans-serif;
+            transition: .2s;
+        }
+
+        .qv__chip:hover {
+            border-color: var(--navy);
+        }
+
+        .qv__chip.on {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+
+        .qv__buy {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .qv__qty {
+            display: inline-flex;
+            align-items: center;
+            border: 2px solid var(--line);
+            border-radius: 99px;
+            font: 700 1rem Arial, sans-serif;
+        }
+
+        .qv__qty button {
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+        }
+
+        .qv__qty span {
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .qv__heart {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 2px solid var(--line);
+            color: var(--red);
+            font-size: 1.2rem;
+            transition: .2s;
+        }
+
+        .qv__heart:hover {
+            transform: scale(1.1);
+            border-color: var(--red);
+        }
+
+        .qv__trust {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 0;
+            display: grid;
+            gap: 8px;
+            font: .88rem Arial, sans-serif;
+            color: var(--mute);
+        }
+
+        .qv__sec {
+            margin-top: 44px;
+        }
+
+        .qv__sec>h3 {
+            font-size: 1.35rem;
+            color: var(--navy);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid var(--red);
+            display: inline-block;
+        }
+
+        .qv__table {
+            width: 100%;
+            border-collapse: collapse;
+            font: .92rem Arial, sans-serif;
+        }
+
+        .qv__table th,
+        .qv__table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+        }
+
+        .qv__table th {
+            width: 34%;
+            color: var(--navy);
+        }
+
+        .qv__recipes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .qv__recipe {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 18px;
+            transition: .3s;
+        }
+
+        .qv__recipe:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px #0f355722;
+        }
+
+        .qv__recipe h4 {
+            font: 700 1.05rem 'Franklin Gothic Medium', Arial, sans-serif;
+            color: var(--navy);
+        }
+
+        .qv__recipe small {
+            color: var(--mute);
+            font-family: Arial, sans-serif;
+        }
+
+        .qv__recipe button {
+            color: var(--red);
+            font: 700 .85rem Arial, sans-serif;
+            margin-top: 8px;
+        }
+
+        .qv__rbody {
+            display: none;
+            font: .88rem Arial, sans-serif;
+            margin-top: 10px;
+        }
+
+        .qv__recipe.open .qv__rbody {
+            display: block;
+        }
+
+        .qv__rbody ol {
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+
+        .qv__rev {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        .qv__score {
+            text-align: center;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 22px;
+            font-family: Arial, sans-serif;
+        }
+
+        .qv__score strong {
+            display: block;
+            font-size: 3rem;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .qv__score .st {
+            color: #E0A100;
+            letter-spacing: 2px;
+        }
+
+        .qv__bar {
+            display: grid;
+            grid-template-columns: 28px 1fr 36px;
+            gap: 8px;
+            align-items: center;
+            font-size: .8rem;
+            margin-top: 6px;
+        }
+
+        .qv__bar i {
+            height: 8px;
+            border-radius: 8px;
+            background: var(--line);
+            overflow: hidden;
+        }
+
+        .qv__bar i b {
+            display: block;
+            height: 100%;
+            background: #E0A100;
+        }
+
+        .qv__review {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            font-family: Arial, sans-serif;
+        }
+
+        .qv__review .st {
+            color: #E0A100;
+        }
+
+        .qv__ver {
+            display: inline-block;
+            background: #e3f6ea;
+            color: #1a8a4a;
+            border-radius: 99px;
+            padding: 2px 10px;
+            font-size: .72rem;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        .qv__note {
+            font: .78rem Arial, sans-serif;
+            color: var(--mute);
+            margin-bottom: 10px;
+        }
+
+        .qv__form {
+            display: grid;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .qv__form input,
+        .qv__form select,
+        .qv__form textarea {
+            padding: 11px 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            font: 1rem Arial, sans-serif;
+            background: var(--card);
+            width: 100%;
+        }
+
+        .qv__related {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+        }
+
+        .qv__rel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+            text-align: left;
+            transition: .3s;
+        }
+
+        .qv__rel:hover {
+            transform: translateY(-4px);
+        }
+
+        .qv__rel .im {
+            aspect-ratio: 4/3;
+        }
+
+        .qv__rel .im img,
+        .qv__rel .im svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .qv__rel div.t {
+            padding: 10px 12px;
+            font: 700 .9rem Arial, sans-serif;
+            color: var(--navy);
+        }
+
+        .qv__rel span {
+            color: var(--red);
+            display: block;
+        }
+
+        /* ---------- 5. RESPONSIVE ---------- */
+        @media (min-width: 1600px) {
+
+            /* large desktops */
+            .wrap,
+            .shop-wrap {
+                max-width: 1440px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            }
+
+            .hero-image img {
+                max-height: 760px;
+                object-fit: cover;
+            }
+
+            .qv__panel {
+                max-width: 1320px;
+            }
+
+            body {
+                font-size: 17px;
+            }
+        }
+
+        @media (min-width: 1025px) and (max-width: 1399px) {
+
+            /* laptops */
+            .navbar__menu {
+                gap: 20px;
+            }
+
+            .filters {
+                width: 250px;
+            }
+
+            .beef-image img {
+                height: 380px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+
+            /* tablets landscape */
+            .navbar__menu {
+                gap: 16px;
+            }
+
+            .navbar__menu a {
+                font-size: .82rem;
+            }
+
+            .filters {
+                width: 230px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+                gap: 16px;
+            }
+
+            .qv__panel {
+                margin: 16px;
+                padding: 26px;
+            }
+
+            .qv__top {
+                gap: 26px;
+            }
+
+            .qv__rev {
+                grid-template-columns: 240px 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            /* tablets portrait */
+            .hero-btn {
+                left: 50%;
+                bottom: 8%;
+                padding: 12px 28px;
+                font-size: .9rem;
+            }
+
+            .hero-image img {
+                min-height: 260px;
+                object-fit: cover;
+            }
+
+            .shop-section {
+                padding: 44px 0;
+            }
+
+            .cats {
+                padding-top: 80px;
+            }
+
+            .qv__top,
+            .qv__rev {
+                grid-template-columns: 1fr;
+            }
+
+            .qv__panel {
+                padding: 22px 18px;
+                margin: 10px;
+                border-radius: 20px;
+            }
+
+            .qv__sec {
+                margin-top: 32px;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            /* mobile */
+            .topbar {
+                font-size: .7rem;
+            }
+
+            .navbar__logo img {
+                height: 46px;
+            }
+
+            .navbar.is-scrolled .navbar__logo img {
+                height: 40px;
+            }
+
+            .navbar__inner {
+                gap: 8px;
+            }
+
+            .search {
+                padding: 0 14px;
+            }
+
+            .search input {
+                padding: 15px 20px;
+            }
+
+            .hero-btn {
+                padding: 11px 24px;
+                font-size: .82rem;
+                bottom: 6%;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .card__body {
+                padding: 10px 11px 14px;
+            }
+
+            .card__name {
+                font-size: .9rem;
+            }
+
+            .card__price {
+                font-size: 1.05rem;
+            }
+
+            .card__actions .shop-btn {
+                padding: 10px 6px;
+                font-size: .72rem;
+            }
+
+            .heart {
+                width: 34px;
+                height: 34px;
+            }
+
+            .shop-bar {
+                gap: 8px;
+            }
+
+            .cats__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .beef-image img {
+                height: 240px;
+            }
+
+            .beef-content h2 {
+                font-size: 21px;
+            }
+
+            footer .g {
+                grid-template-columns: 1fr;
+            }
+
+            footer .bt {
+                flex-direction: column;
+            }
+
+            footer .bt a {
+                margin: 0 12px 0 0;
+            }
+
+            .qv {
+                background: var(--bg);
+            }
+
+            .qv__panel {
+                margin: 0;
+                border-radius: 0;
+                min-height: 100%;
+                padding: 56px 16px 90px;
+                animation: none;
+            }
+
+            .qv__buy {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 6;
+                background: var(--bg);
+                padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+                box-shadow: 0 -6px 20px #0f355726;
+                flex-wrap: nowrap;
+            }
+
+            .qv__buy .shop-btn {
+                padding: 12px 14px;
+                font-size: .75rem;
+                white-space: nowrap;
+            }
+
+            .qv__qty button {
+                width: 34px;
+            }
+
+            .qv__table th {
+                width: 40%;
+            }
+        }
+
+        @media (max-width: 340px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ 1. TOP BAR (location / contact strip) ============ -->
+    <div class="topbar">
+        <div class="wrap topbar__inner">
+            <!-- Left: farm location -->
+            <span class="topbar__loc">📍 Our Farm &amp; Supply Location — Malaysia</span>
+            <!-- Right: contact, hours, delivery (hidden on small screens) -->
+            <span class="topbar__info">
+                <a href="#contact">Contact</a><span aria-hidden="true">·</span>
+                <span>Opening hours: to be confirmed</span><span aria-hidden="true">·</span>
+                <a href="#contact">Delivery information</a>
+            </span>
+        </div>
+    </div>
+
+    <!-- ============ 2. NAVIGATION BAR (sticky: logo, menu, icons) ============ -->
+    <nav class="navbar" id="navbar">
+        <div class="wrap navbar__inner">
+            <!-- Logo (left) -->
+            <a class="navbar__logo" href="#home" aria-label="Rezqan Segar home">
+                <img src="assets/images/home/resqan-logo.jpeg" alt="Rezqan Segar logo — cow on a butcher’s cleaver">
+            </a>
+
+            <!-- Main menu (centre, desktop only) -->
+            <div class="navbar__menu" aria-label="Main">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <!--<a href="#farm">Our Farm</a>
+                <a href="#stores">Stores</a>--->
+                <a href="#labs">Lab Reports</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <!-- Icons (right). data-badge elements show counts for wishlist / cart -->
+            <div class="navbar__icons">
+                <button class="icon-btn" id="searchBtn" aria-label="Search beef products, cuts and recipes"
+                    autocomplete="off"></button>
+                <button class="icon-btn icon-btn--desk" id="wishBtn" aria-label="Wishlist"><span class="badge"
+                        data-badge="wishlist">0</span></button>
+                <button class="icon-btn" id="cartBtn" aria-label="Cart"><span class="badge"
+                        data-badge="cart">0</span></button>
+                <button class="icon-btn icon-btn--desk" id="loginBtn" aria-label="Login / Account">👤</button>
+                <!-- Hamburger: opens the sidebar (mobile / tablet only) -->
+                <button class="icon-btn navbar__burger" id="openSidebar" aria-label="Open menu" aria-controls="sidebar"
+                    aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ 3. SIDEBAR (slide-in menu for mobile) ============ -->
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Site menu" aria-hidden="true">
+        <div class="sidebar__head">
+            <a href="#home" class="sidebar__logo" data-close><img src="assets/images/home/resqan-logo.jpeg"
+                    alt="Rezqan Segar"></a>
+            <button class="sidebar__close" id="closeSidebar" aria-label="Close menu">×</button>
+        </div>
+
+        <!-- Side menu links -->
+        <nav class="sidebar__menu" aria-label="Mobile">
+            <a href="index.html" data-close>Home</a>
+            <a href="about.html" data-close>About</a>
+            <!--<a href="#stores" data-close>Stores</a>
+            <a href="#farm" data-close>Our Farm</a>--->
+            <a href="#labs" data-close>Lab Reports</a>
+            <a href="#contact" data-close>Contact</a>
+        </nav>
+
+        <!-- Quick-action icons inside the sidebar -->
+        <div class="sidebar__icons">
+            <!--<button class="sidebar__icon" data-action="wishlist">♡ <span>Wishlist</span></button>
+            <button class="sidebar__icon" data-action="cart">🛒 <span>Cart</span></button>-->
+            <button class="sidebar__icon" data-action="login">👤 <span>Login</span></button>
+        </div>
+    </aside>
+    <section class="hero-section">
+
+        <!-- Background Video -->
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="assets/video/download.mp4" type="video/mp4">
+        </video>
+
+        <!-- Dark Overlay -->
+        <div class="hero-overlay"></div>
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <span class="hero-subtitle">FRESH FROM FARM</span>
+            <h1>Premium Quality<br>Farm Fresh Beef</h1>
+            <p>Fresh, high-quality beef sourced with care and delivered to your doorstep.</p>
+            <a href="#products" class="hero-btn border">
+                Explore Products
+            </a>
+        </div>
+    </section>
+    <style>
+        /* HERO SECTION */
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 550px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        /* BACKGROUND VIDEO */
+
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        /* DARK OVERLAY */
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(0, 0, 0, 0.85),
+                    rgba(0, 0, 0, 0.35),
+                    rgba(0, 0, 0, 0.1));
+            z-index: 2;
+        }
+
+        /* HERO CONTENT */
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 700px;
+            padding: 0 8%;
+            color: #fff;
+        }
+
+        .hero-subtitle {
+            color: #e53935;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(38px, 5vw, 72px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin: 20px 0;
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #eee;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            margin-left: 30%;
+            display: inline-block;
+            padding: 15px 52px;
+            background: #d92323;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: 0.3s ease;
+        }
+
+        .hero-btn:hover {
+            background: #a91414;
+            transform: translateY(-3px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 75vh;
+                min-height: 500px;
+            }
+
+            .hero-content {
+                padding: 0 6%;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+        }
+    </style>
+    <!-- =====================================================
+       1. SEARCH BOX  (sits under the hero) + CATEGORY OVERLAY
+       ===================================================== -->
+    <div class="search" id="searchBox">
+        <input id="si" type="search" placeholder="Search beef products, cuts, recipes..."
+            aria-label="Search beef products, cuts and recipes" autocomplete="off">
+    </div>
+
+    <!-- Full-screen category picker. Opens when the search box is focused. Tiles are built by search.js -->
+    <div class="cats" id="cats" role="dialog" aria-label="Browse categories" aria-modal="true">
+        <button class="cats__close" id="catsClose" aria-label="Close categories">×</button>
+        <div class="cats__grid" id="catsGrid"></div>
+    </div>
+    <main>
+
+        <!-- ===========================================
+      ABOUT US  (redesigned)
+    ===================================================== -->
+        <section class="about" id="about" aria-labelledby="aboutTitle">
+            <span class="about__glow" aria-hidden="true"></span>
+            <div class="wrap">
+
+                <!-- ROW 1: image collage + story text -->
+                <div class="about__grid">
+
+                    <!-- Image collage: big photo, smaller overlapping photo, floating badge, decorative frame -->
+                    <div class="about__media">
+                        <span class="about__shape" aria-hidden="true"></span>
+                        <figure class="about__img about__img--main reveal reveal--left">
+                            <img src="assets/images/home/ai-farm.png" alt="Healthy cattle on the Rezqan Segar farm"
+                                width="800" height="1000" loading="lazy">
+                        </figure>
+                        <figure class="about__img about__img--second reveal reveal--up" data-delay="200">
+                            <img src="assets/images/home/fresh-meat.jpeg" alt="Fresh farm beef, ready for supply"
+                                width="600" height="600" loading="lazy">
+                        </figure>
+                        <div class="about__badge reveal" data-delay="400">
+                            <strong>Own Farm</strong>
+                            <span>Raised with care</span>
+                        </div>
+                    </div>
+
+                    <!-- Story text -->
+                    <div class="about__text">
+                        <p class="eyebrow reveal">About Us</p>
+                        <h2 class="about__title reveal" id="aboutTitle" data-delay="100">
+                            Farm Fresh Beef. <span>Direct From Our Own Farm.</span>
+                        </h2>
+                        <span class="about__rule reveal" data-delay="150" aria-hidden="true"></span>
+                        <p class="lead reveal" data-delay="200">We are a dedicated cattle farming and fresh beef supply
+                            company committed to delivering quality meat at competitive prices.</p>
+                        <p class="about__para reveal" data-delay="250">By raising our own cattle, we keep greater
+                            control over livestock care, feeding, hygiene and product quality.</p>
+
+                        <!-- Four core values -->
+                        <ul class="about__values">
+                            <li class="reveal" data-delay="300"><span class="about__ico" aria-hidden="true">🤝</span>
+                                Trust</li>
+                            <li class="reveal" data-delay="360"><span class="about__ico" aria-hidden="true">⭐</span>
+                                Quality</li>
+                            <li class="reveal" data-delay="420"><span class="about__ico" aria-hidden="true">🌱</span>
+                                Responsible Farming</li>
+                            <li class="reveal" data-delay="480"><span class="about__ico" aria-hidden="true">😊</span>
+                                Customer Satisfaction</li>
+                        </ul>
+
+                        <a class="btn btn--navy about__cta reveal" data-delay="540" href="#farm">Learn More About Us</a>
+                    </div>
+                </div>
+
+                <!-- ROW 2: Vision & Mission cards -->
+                <div class="about__cards">
+                    <article class="about__card reveal reveal--up">
+                        <span class="about__card-ico" aria-hidden="true">👁</span>
+                        <h3>Our Vision</h3>
+                        <p>To become a leading and trusted cattle farming and fresh beef supplier in Malaysia,
+                            recognised for quality, freshness and customer satisfaction.</p>
+                    </article>
+                    <article class="about__card reveal reveal--up" data-delay="150">
+                        <span class="about__card-ico" aria-hidden="true">🎯</span>
+                        <h3>Our Mission</h3>
+                        <p>To provide high-quality fresh beef through responsible cattle farming, efficient supply
+                            management and a strong commitment to food safety and customer service.</p>
+                    </article>
+                </div>
+
+                <!-- ROW 3: brand message banner -->
+                <div class="about__banner reveal reveal--up">
+                    <p class="about__banner-text">Raised on Our Farm. <span>Delivered with Care.</span></p>
+                </div>
+
+            </div>
+        </section>
+        <!-- ===========================================
+      products
+    ===================================================== -->
+        <section class="shop-section" id="shop" aria-labelledby="shopTitle">
+            <div class="shop-wrap">
+
+                <p class="shop-eyebrow">Fresh Beef Collection</p>
+
+                <!-- Title row: heading, product count, Filters toggle button -->
+                <div class="shop-bar">
+                    <h2 id="shopTitle">Shop Fresh Beef</h2>
+                    <div class="shop-bar__right">
+                        <span class="shop-count" id="shopCount" aria-live="polite"></span>
+                        <button class="shop-btn shop-btn--navy" id="filterToggle" aria-expanded="true"
+                            aria-controls="filterPanel">Hide Filters</button>
+                    </div>
+                </div>
+
+                <div class="shop-layout">
+
+                    <!-- ---------- FILTER PANEL (slides open / closed) ---------- -->
+                    <aside class="filters" id="filterPanel" aria-label="Product filters">
+                        <h3>Category</h3>
+                        <label><input type="radio" name="cat" value="" checked> All</label>
+                        <label><input type="radio" name="cat" value="Boneless"> Boneless</label>
+                        <label><input type="radio" name="cat" value="Bone-in"> Bone-in</label>
+                        <label><input type="radio" name="cat" value="Premium Cuts"> Premium Cuts</label>
+                        <label><input type="radio" name="cat" value="Minced"> Minced</label>
+                        <label><input type="radio" name="cat" value="Liver & Offal"> Liver &amp; Offal</label>
+
+                        <h3>Price (RM)</h3>
+                        <div class="filters__row">
+                            <input type="number" name="min" min="0" placeholder="Min" aria-label="Minimum price">
+                            <input type="number" name="max" min="0" placeholder="Max" aria-label="Maximum price">
+                        </div>
+
+                        <h3>Weight</h3>
+                        <select name="weight" aria-label="Weight">
+                            <option value="">Any</option>
+                            <option value="250">250g</option>
+                            <option value="500">500g</option>
+                            <option value="1000">1kg</option>
+                            <option value="2000">2kg+</option>
+                        </select>
+
+                        <h3>Availability</h3>
+                        <select name="stock" aria-label="Availability">
+                            <option value="">All</option>
+                            <option value="1">In Stock</option>
+                            <option value="0">Sold Out</option>
+                        </select>
+
+                        <h3>Rating</h3>
+                        <select name="rating" aria-label="Minimum rating">
+                            <option value="0">Any</option>
+                            <option value="5">★★★★★</option>
+                            <option value="4">★★★★☆ &amp; up</option>
+                            <option value="3">★★★☆☆ &amp; up</option>
+                        </select>
+
+                        <h3>Sort By</h3>
+                        <select name="sort" aria-label="Sort by">
+                            <option value="rec">Recommended</option>
+                            <option value="pa">Price Low → High</option>
+                            <option value="pd">Price High → Low</option>
+                            <option value="top">Highest Rated</option>
+                            <option value="new">Newest</option>
+                        </select>
+
+                        <button class="shop-btn shop-btn--ghost" id="filterReset" type="button">Reset
+                            filters</button>
+                    </aside>
+
+                    <!-- ---------- PRODUCT GRID (filled by shop.js) ---------- -->
+                    <div class="product-grid" id="productGrid"></div>
+                </div>
+            </div>
+        </section>
+        <!-- Toast notifications appear here -->
+        <div class="toasts" id="toasts" aria-live="polite"></div>
+    </main>
+
+    <!-- BEEF QUALITY SECTION -->
+    <section class="beef-quality-section">
+        <div class="container-fluid">
+            <div class="row align-items-center g-0">
+                <!-- LEFT: IMAGE -->
+                <div class="col-lg-5 col-md-5">
+                    <div class="beef-image">
+                        <img src="assets/images/cta-img.jpeg" alt="High Quality Fresh Beef">
+                    </div>
+                </div>
+                <!-- RIGHT: CONTENT -->
+                <div class="col-lg-7 col-md-7">
+                    <div class="beef-content">
+                        <h2>Comes in Different Cuts</h2>
+                        <p class="section-subtitle">Always fresh, always happy</p>
+                        <h3>Buy Beef Online In Malaysia</h3>
+
+                        <p class="description">
+                            Quality You Can Trust, Freshness You Can Taste.
+
+                            We believe great food begins with great quality. That's why we focus on providing carefully
+                            selected, fresh beef with attention to quality, cleanliness, and proper handling. Every cut
+                            is prepared with care to bring you the freshness, flavour, and confidence you deserve.
+                            Whether you're cooking everyday meals or preparing something special, we're committed to
+                            making every purchase a satisfying experience.
+
+                            Alternative short version for website:
+
+                            Your trust is our priority. We are committed to providing fresh, quality beef with careful
+                            handling, hygienic preparation, and customer-focused service. From selection to your
+                            kitchen, we strive to deliver quality you can feel confident about.
+                        </p>
+                        <p class="highlight-text">
+                            Every time you buy fresh meat, you're making
+                            meals easier & better.
+                        </p>
+                        <a href="shop.html" class="cta-btn">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="wrap">
+            <div class="g">
+                <div><span class="logo2"><img src="assets/images/home/resqan-logo.jpeg" alt="Rezqan Segar"></span>
+                    <p><b style="color:#fff">From Our Own Farm to Your Table</b><br>Farm Fresh Beef. Premium
+                        Quality.
+                        Trusted Source.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4><a href="#home">Home</a><a href="#about">About</a><a href="#farm">Our
+                        Farm</a><a href="#stores">Stores</a><a href="#shop">Products</a><a href="#labs">Lab
+                        Reports</a><a href="#contact">Contact</a>
+                </div>
+                <div>
+                    <h4>Customer</h4><a href="#" data-t="Login is coming soon">Login</a><a href="#"
+                        id="fw">Wishlist</a><a href="#" id="fc">Cart</a><a href="#"
+                        data-t="Orders is coming soon">Orders</a>
+                </div>
+                <div>
+                    <h4>Business</h4><a href="#contact">Wholesale</a><a href="#contact">Bulk Orders</a><a
+                        href="#contact">Supplier Enquiries</a>
+                </div>
+                <div>
+                    <h4>Contact</h4><a>Location — Malaysia</a><a>Phone — TBC</a><a>Email — TBC</a>
+                </div>
+            </div>
+            <div class="bt"><span>© 2026 Rezqan Segar. All Rights Reserved.</span><span><a href="#">Privacy
+                        Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Shipping Policy</a><a
+                        href="#">Refund
+                        Policy</a></span></div>
+        </div>
+    </footer>
+    <script>
+        /* =========================================================
+                        NAVBAR 
+        ========================================================= */
+        (function () {
+            const navbar = document.getElementById('navbar');
+
+            /* 1. Add "is-scrolled" after 40px so CSS can shrink the header and add a shadow */
+            function onScroll() {navbar.classList.toggle('is-scrolled', window.scrollY > 40);}
+            window.addEventListener('scroll', onScroll, {passive: true});
+            onScroll();
+
+            /* 2. Public helper: update a badge count and play a small "bump" animation.
+                  Usage from other scripts:  setBadge('cart', 3);  setBadge('wishlist', 1); */
+            window.setBadge = function (name, count) {
+                const el = document.querySelector('[data-badge="' + name + '"]');
+                if (!el) return;
+                el.textContent = count;
+                el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); // restart animation
+            };
+
+            /* 3. Icon buttons — placeholders to be connected to real pages/drawers later.
+                  They fire a custom event so any other script can listen: document.addEventListener('nav:cart', ...) */
+            const actions = {searchBtn: 'search', wishBtn: 'wishlist', cartBtn: 'cart', loginBtn: 'login'};
+            Object.keys(actions).forEach(function (id) {
+                document.getElementById(id).addEventListener('click', function () {
+                    document.dispatchEvent(new CustomEvent('nav:' + actions[id]));
+                });
+            });
+        })();
+        /* =========================================================
+                        SIDEBAR 
+        ========================================================= */
+        (function () {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const openBtn = document.getElementById('openSidebar');
+
+            function open() {
+                sidebar.classList.add('is-open');
+                sidebar.setAttribute('aria-hidden', 'false');
+                overlay.hidden = false;
+                openBtn.setAttribute('aria-expanded', 'true');
+                document.body.classList.add('no-scroll');          // lock page scroll
+                document.getElementById('closeSidebar').focus();   // move keyboard focus into the menu
+            }
+
+            function close() {
+                sidebar.classList.remove('is-open');
+                sidebar.setAttribute('aria-hidden', 'true');
+                overlay.hidden = true;
+                openBtn.setAttribute('aria-expanded', 'false');
+                document.body.classList.remove('no-scroll');
+                openBtn.focus();                                   // return focus to the hamburger
+            }
+
+            openBtn.addEventListener('click', open);
+            document.getElementById('closeSidebar').addEventListener('click', close);
+            overlay.addEventListener('click', close);
+            sidebar.querySelectorAll('[data-close]').forEach(function (el) {el.addEventListener('click', close);});
+            document.addEventListener('keydown', function (e) {if (e.key === 'Escape' && sidebar.classList.contains('is-open')) close();});
+
+            /* Auto-close if the window is resized up to desktop width */
+            window.addEventListener('resize', function () {if (window.innerWidth > 860 && sidebar.classList.contains('is-open')) close();});
+
+            /* Sidebar icon shortcuts reuse the same events as the navbar icons */
+            sidebar.querySelectorAll('[data-action]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.dispatchEvent(new CustomEvent('nav:' + btn.dataset.action));
+                    close();
+                });
+            });
+        })();
+        /* =========================================================
+   ABOUT US — animations & image fallback
+   1. Marks the page as "js" so reveal animations can start hidden
+   2. Reveals elements as they scroll into view (staggered by data-delay)
+   3. Shows a navy placeholder if a photo file is missing
+   4. Gentle parallax on the red frame behind the main photo
+   ========================================================= */
+        (function () {
+            'use strict';
+            const root = document.documentElement;
+            root.classList.add('js');                                   // enables the hidden-until-visible CSS
+            const about = document.getElementById('about');
+            if (!about) return;
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            /* ---------- 2. Scroll reveal ---------- */
+            const items = about.querySelectorAll('.reveal');
+            items.forEach(function (el) {if (el.dataset.delay) el.style.setProperty('--delay', el.dataset.delay + 'ms');});
+
+            if ('IntersectionObserver' in window && !reduce) {
+                const io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) {
+                        if (en.isIntersecting) {en.target.classList.add('is-visible'); io.unobserve(en.target);}   // animate once
+                    });
+                }, {threshold: 0.15, rootMargin: '0px 0px -8% 0px'});
+                items.forEach(function (el) {io.observe(el);});
+            } else {
+                items.forEach(function (el) {el.classList.add('is-visible');});       // no observer / reduced motion → just show
+            }
+
+            /* ---------- 3. Image fallback ---------- */
+            about.querySelectorAll('.about__img img').forEach(function (img) {
+                const fail = function () {img.parentElement.classList.add('is-fallback');};
+                img.addEventListener('error', fail);
+                if (img.complete && img.naturalWidth === 0) fail();       // already failed before this script ran
+            });
+
+            /* ---------- 4. Parallax (desktop only, skipped for reduced motion) ---------- */
+            const shape = about.querySelector('.about__shape');
+            if (shape && !reduce) {
+                let ticking = false;
+                window.addEventListener('scroll', function () {
+                    if (ticking || window.innerWidth < 860) return;
+                    ticking = true;
+                    requestAnimationFrame(function () {
+                        const r = about.getBoundingClientRect();
+                        const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight));
+                        shape.style.setProperty('--py', (p * 22).toFixed(1) + 'px');
+                        ticking = false;
+                    });
+                }, {passive: true});
+            }
+        })();
+        /*--search-*/
+        /* =========================================================
+                SEARCH BOX + CATEGORY OVERLAy
+        ========================================================= */
+        (function () {
+            'use strict';
+            const CATEGORIES = [
+                {name: 'Fresh Beef', desc: 'Daily fresh', category: '', image: 'assets/images/products/meet-1.png'},
+                {name: 'Boneless Beef', desc: 'No bones, ready', category: 'Boneless', image: 'assets/images/products/beef -keema.jpeg'},
+                {name: 'Bone-in Beef', desc: 'On the bone', category: 'Bone-in', image: 'assets/images/products/bones-1.png'},
+                {name: 'Premium Cuts', desc: 'Chef selection', category: 'Premium Cuts', image: 'assets/images/products/beef -keema.jpeg'},
+                {name: 'Tenderloin', desc: 'Tender & lean', query: 'tenderloin', image: 'assets/images/products/liver.jpeg'},
+                {name: 'Beef Ribs', desc: 'Rich and meaty', query: 'ribs', image: 'assets/images/products/meet-1.png'},
+                {name: 'Minced Beef', desc: 'Fresh ground', category: 'Minced', image: 'assets/images/products/beef -keema.jpeg'},
+                {name: 'Liver & Offal', desc: 'Nutrient dense', category: 'Liver & Offal', image: 'assets/images/products/liver.jpeg'},
+                {name: 'Wholesale', desc: 'Bulk supply', goto: '#contact', image: 'assets/images/products/meet-1.png'},
+                {name: 'Live Cattle', desc: 'Farm direct', goto: '#contact', image: 'assets/images/products/bones-1.png'}
+            ];
+
+            const input = document.getElementById('si'), overlay = document.getElementById('cats'),
+                grid = document.getElementById('catsGrid'), closeBtn = document.getElementById('catsClose');
+
+            const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+            const emit = (n, d) => document.dispatchEvent(new CustomEvent(n, {detail: d}));
+
+            /* Placeholder picture when no image is given (replace by adding `image` above) */
+            function placeholder(i) {
+                const c = ['#A62720', '#8E1D18', '#B7392E', '#7A1612'][i % 4];
+                return '<svg viewBox="0 0 240 100" aria-hidden="true"><rect width="240" height="100" fill="#F3EFE3"/>' +
+                    '<ellipse cx="120" cy="52" rx="' + (70 + i % 3 * 6) + '" ry="34" fill="' + c + '" transform="rotate(' + (-6 + i * 4) + ' 120 52)"/>' +
+                    '<path d="M70 48c25-12 40 8 65-2s30 4 40-2" stroke="#F1D7C8" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/></svg>';
+            }
+
+            /* ---------- 2. Build the tiles ---------- */
+            grid.innerHTML = CATEGORIES.map(function (c, i) {
+                const img = c.image ? '<img src="' + esc(c.image) + '" alt="" loading="lazy">' : placeholder(i);
+                return '<button class="cat" data-i="' + i + '"><div class="cat__img">' + img + '</div>' +
+                    '<div class="cat__body"><span class="cat__name">' + esc(c.name) + '</span><span class="cat__desc">' + esc(c.desc) + '</span></div></button>';
+            }).join('');
+
+            /* ---------- 3. Open / close the overlay ---------- */
+            const open = () => overlay.classList.add('is-open');
+            const close = () => {overlay.classList.remove('is-open'); input.blur();};
+            input.addEventListener('focus', open);
+            closeBtn.addEventListener('click', close);
+            document.addEventListener('keydown', e => {if (e.key === 'Escape') close();});
+
+            /* ---------- 4. Typing = live search ---------- */
+            input.addEventListener('input', function () {
+                if (input.value) overlay.classList.remove('is-open');
+                if (window.FreshBeef) window.FreshBeef.search(input.value);
+                emit('search:query', input.value);
+            });
+
+            /* ---------- 5. Clicking a tile ---------- */
+            grid.addEventListener('click', function (e) {
+                const tile = e.target.closest('.cat'); if (!tile) return;
+                const c = CATEGORIES[+tile.dataset.i];
+                close();
+                if (c.goto) {location.hash = c.goto; return;}                    // Wholesale / Live Cattle → contact form
+                input.value = c.query || '';
+                if (window.FreshBeef) {window.FreshBeef.setCategory(c.category || ''); window.FreshBeef.search(c.query || '');}
+                emit('search:category', {name: c.name, category: c.category || '', query: c.query || ''});
+                location.hash = '#shop';                                           // scroll to the products
+            });
+        })();
+        /*---add to cart -product--*/
+        /* =========================================================
+                    PRODUCT DATA — edit this file to add / change products.
+                Later you can add  image: 'assets/images/products/xyz.jpg'  and show it in shop.js.
+         ========================================================= */
+        window.PRODUCTS = [
+            {id: 1, image: 'assets/images/products/meet-1.png', name: 'Premium Beef Tenderloin', category: 'Premium Cuts', weight: 500, price: 89, rating: 4.9, reviews: 214, inStock: true, order: 1},
+            {id: 2, image: 'assets/images/products/beef -keema.jpeg', name: 'Boneless Beef Sirloin', category: 'Boneless', weight: 500, price: 62, rating: 4.7, reviews: 128, inStock: true, order: 2},
+            {id: 3, image: 'assets/images/products/liver.jpeg', name: 'Beef Ribeye Steak', category: 'Premium Cuts', weight: 500, price: 78, rating: 4.8, reviews: 176, inStock: true, order: 3},
+            {id: 4, image: 'assets/images/products/bones-1.png', name: 'Bone-in Beef Short Ribs', category: 'Bone-in', weight: 1000, price: 72, rating: 4.6, reviews: 92, inStock: true, order: 4},
+            {id: 5, image: 'assets/images/products/meet-1.png', name: 'Fresh Minced Beef', category: 'Minced', weight: 500, price: 34, rating: 4.5, reviews: 310, inStock: true, order: 5},
+            {id: 6, image: 'assets/images/products/liver.jpeg', name: 'Beef Liver', category: 'Liver & Offal', weight: 500, price: 22, rating: 4.4, reviews: 64, inStock: true, order: 6},
+            {id: 7, image: 'assets/images/products/bones-1.png', name: 'Beef Brisket', category: 'Bone-in', weight: 1000, price: 58, rating: 4.7, reviews: 81, inStock: false, order: 7},
+            {id: 8, image: 'assets/images/products/liver.jpeg', name: 'Beef Striploin', category: 'Boneless', weight: 250, price: 45, rating: 4.8, reviews: 140, inStock: true, order: 8}
+        ];
+
+        /*----shop --- */
+        /* =========================================================
+            FRESH BEEF COLLECTION — behaviour
+        ========================================================= */
+        (function () {
+            'use strict';
+
+            /* ---------- 1. Helpers ---------- */
+            const $ = (s, r) => (r || document).querySelector(s);
+            const grid = $('#productGrid'), panel = $('#filterPanel'), toggleBtn = $('#filterToggle'), countEl = $('#shopCount');
+            const money = v => 'RM ' + v.toFixed(2);
+            const kg = g => (g >= 1000 ? g / 1000 + 'kg' : g + 'g');
+            const stars = r => '★'.repeat(Math.round(r)) + '☆'.repeat(5 - Math.round(r));
+            const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+            const emit = (name, detail) => document.dispatchEvent(new CustomEvent(name, {detail}));
+
+            /* Placeholder "photo": a marbled beef cut drawn in SVG. Replace with real <img> when photos are ready. */
+            function meatSvg(i) {
+                const c = ['#A62720', '#8E1D18', '#B7392E', '#7A1612'][i % 4];
+                return '<svg viewBox="0 0 240 180" role="img" aria-label="Beef cut"><rect width="240" height="180" fill="#F3EFE3"/>' +
+                    '<ellipse cx="120" cy="98" rx="' + (84 + i % 3 * 6) + '" ry="' + (56 + i % 2 * 6) + '" fill="' + c + '" transform="rotate(' + (-8 + i * 5) + ' 120 98)"/>' +
+                    '<path d="M60 90c30-18 50 14 80-4s40 6 50-4M70 118c30 14 60-10 90 4" stroke="#F1D7C8" stroke-width="5" fill="none" opacity=".55" stroke-linecap="round"/></svg>';
+            }
+
+            /* PRODUCT IMAGE: uses p.image (from products.js) with lazy loading.
+               If the file is missing or fails to load, it falls back to the drawn placeholder. */
+            function imageHtml(p) {
+                if (!p.image) return meatSvg(p.id);
+                return '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" width="800" height="600" ' +
+                    'onerror="this.outerHTML=window.__meatSvg(' + p.id + ')">';
+            }
+            window.__meatSvg = meatSvg;
+
+            /* Small toast message (e.g. "✓ Added to Cart") */
+            function toast(msg) {
+                const t = document.createElement('div');
+                t.className = 'toast'; t.textContent = msg;
+                $('#toasts').append(t);
+                setTimeout(() => t.remove(), 2600);
+            }
+
+            /* ---------- 2. State ---------- */
+            const state = {wishlist: new Set(), cart: [], query: ''};
+
+            /* ---------- 3. Filtering & sorting (reads the filter panel form controls) ---------- */
+            function readFilters() {
+                const v = n => (panel.querySelector('[name=' + n + ']') || {}).value || '';
+                return {
+                    cat: (panel.querySelector('[name=cat]:checked') || {}).value || '',
+                    min: v('min'), max: v('max'), weight: v('weight'), stock: v('stock'), rating: +v('rating') || 0, sort: v('sort') || 'rec'
+                };
+            }
+
+            function getVisible() {
+                const f = readFilters(), q = state.query.trim().toLowerCase();
+                const list = window.PRODUCTS.filter(p =>
+                    (!f.cat || p.category === f.cat) &&
+                    (f.min === '' || p.price >= +f.min) && (f.max === '' || p.price <= +f.max) &&
+                    (!f.weight || (f.weight === '2000' ? p.weight >= 2000 : p.weight === +f.weight)) &&
+                    (f.stock === '' || p.inStock === (f.stock === '1')) &&
+                    p.rating >= f.rating &&
+                    (!q || (p.name + ' ' + p.category).toLowerCase().includes(q))
+                );
+                const sorters = {
+                    rec: (a, b) => a.order - b.order, pa: (a, b) => a.price - b.price, pd: (a, b) => b.price - a.price,
+                    top: (a, b) => b.rating - a.rating, new: (a, b) => b.id - a.id
+                };
+                return list.sort(sorters[f.sort] || sorters.rec);
+            }
+
+            /* ---------- 4. Rendering ---------- */
+            function cardHtml(p) {
+                const wished = state.wishlist.has(p.id);
+                const action = p.inStock
+                    ? '<button class="shop-btn shop-btn--red" data-act="add">Add to Cart</button>'
+                    : '<button class="shop-btn shop-btn--navy" data-act="notify">Notify Me</button>';
+                return '<article class="card' + (p.inStock ? '' : ' is-soldout') + '" data-id="' + p.id + '">' +
+                    '<button class="heart' + (wished ? ' is-on' : '') + '" data-act="wish" aria-pressed="' + wished + '" aria-label="' + (wished ? 'Remove from' : 'Add to') + ' wishlist">' + (wished ? '❤️' : '♡') + '</button>' +
+                    '<div class="card__img" data-act="view">' + imageHtml(p) + '<span class="quickview">Quick View</span></div>' +
+                    '<div class="card__body"><h3 class="card__name">' + esc(p.name) + '</h3>' +
+                    '<span class="card__meta">' + esc(p.category) + ' · ' + kg(p.weight) + '</span>' +
+                    '<span class="card__rating" aria-label="Rating ' + p.rating + ' out of 5">' + stars(p.rating) + ' <small>' + p.rating + ' (' + p.reviews + ')</small></span>' +
+                    '<span class="card__price">' + money(p.price) + '</span>' +
+                    '<div class="card__actions">' + action + '</div></div></article>';
+            }
+
+            function render() {
+                const list = getVisible();
+                countEl.textContent = list.length + (list.length === 1 ? ' product' : ' products');
+                grid.innerHTML = list.length ? list.map(cardHtml).join('') : '<div class="empty">No products match your filters.</div>';
+            }
+
+            /* ---------- 5. Actions: one click listener for every card button (event delegation) ---------- */
+            grid.addEventListener('click', function (e) {
+                const btn = e.target.closest('[data-act]'); if (!btn) return;
+                const card = btn.closest('.card'); if (!card) return;
+                const p = window.PRODUCTS.find(x => x.id === +card.dataset.id); if (!p) return;
+
+                if (btn.dataset.act === 'add') {                         // Add to cart
+                    const line = state.cart.find(i => i.id === p.id);
+                    line ? line.qty++ : state.cart.push({id: p.id, name: p.name, image: p.image, weight: p.weight, price: p.price, qty: 1});
+                    toast('✓ Added to Cart');
+                    emit('shop:add', {id: p.id, name: p.name, image: p.image, weight: p.weight, price: p.price, qty: 1});
+                    if (window.setBadge) window.setBadge('cart', state.cart.reduce((a, i) => a + i.qty, 0));   // optional: navbar badge
+                } else if (btn.dataset.act === 'wish') {                 // Toggle wishlist heart
+                    const added = !state.wishlist.has(p.id);
+                    added ? state.wishlist.add(p.id) : state.wishlist.delete(p.id);
+                    toast(added ? '♡ Added to Wishlist' : 'Removed from Wishlist');
+                    render();
+                    const heart = grid.querySelector('[data-id="' + p.id + '"] .heart'); if (heart && added) heart.classList.add('is-on');
+                    emit('shop:wishlist', {id: p.id, name: p.name, added: added, count: state.wishlist.size});
+                    if (window.setBadge) window.setBadge('wishlist', state.wishlist.size);
+                } else if (btn.dataset.act === 'notify') {               // Sold-out → notify me
+                    toast('Sold Out — We’ll notify you when it’s available.');
+                    emit('shop:notify', {id: p.id, name: p.name});
+                } else if (btn.dataset.act === 'view') {                 // Quick view / open product page
+                    emit('shop:quickview', {id: p.id});
+                }
+            });
+
+            /* ---------- 6. Filter panel: re-render on any change, Hide/Show toggle, Reset ---------- */
+            panel.addEventListener('input', render);
+            panel.addEventListener('change', render);
+
+            function setPanel(open) {
+                panel.classList.toggle('is-hidden', !open);
+                toggleBtn.setAttribute('aria-expanded', String(open));
+                toggleBtn.textContent = open ? 'Hide Filters' : '☰ Filters';
+            }
+            toggleBtn.addEventListener('click', () => setPanel(panel.classList.contains('is-hidden')));
+
+            $('#filterReset').addEventListener('click', function () {
+                panel.querySelectorAll('input[type=number]').forEach(i => (i.value = ''));
+                panel.querySelectorAll('select').forEach(s => (s.selectedIndex = 0));
+                panel.querySelector('[name=cat][value=""]').checked = true;
+                render();
+            });
+
+            /* ---------- 7. Start-up: skeleton first, then products; panel closed on phones ---------- */
+            setPanel(window.innerWidth > 860);
+            grid.innerHTML = '<div class="skeleton"></div>'.repeat(4);
+            setTimeout(render, 400);
+
+            /* ---------- 8. Public API (for search box, category tiles, cart drawer, etc.) ---------- */
+            window.FreshBeef = {
+                search: function (q) {state.query = q || ''; render();},                 // FreshBeef.search('tenderloin')
+                setCategory: function (c) {                                                 // FreshBeef.setCategory('Minced')
+                    const r = panel.querySelector('[name=cat][value="' + c + '"]') || panel.querySelector('[name=cat][value=""]');
+                    r.checked = true; render();
+                },
+                getCart: () => state.cart.slice(),
+                getWishlist: () => Array.from(state.wishlist)
+            };
+            document.addEventListener('shop:search', e => window.FreshBeef.search(e.detail));   // optional: another script can dispatch this
+        })();
+
+        /* =========================================================
+                MOUSE EFFECTS  
+        ========================================================= */
+        (function () {
+            'use strict';
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+            /* 1. Ripple */
+            document.addEventListener('pointerdown', function (e) {
+                const b = e.target.closest('.btn, .shop-btn, .cta-btn, .hero-btn'); if (!b || reduce) return;
+                const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2, d = document.createElement('span');
+                d.className = 'ripple'; d.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (e.clientX - r.left - s / 2) + 'px;top:' + (e.clientY - r.top - s / 2) + 'px';
+                b.append(d); setTimeout(function () {d.remove();}, 650);
+            });
+            if (reduce || !fine) return;
+
+            /* 2. Cursor */
+            const dot = document.createElement('div'), ring = document.createElement('div');
+            dot.className = 'cursor-dot'; ring.className = 'cursor-ring'; document.body.append(dot, ring);
+            let x = 0, y = 0, rx = 0, ry = 0;
+            document.addEventListener('mousemove', function (e) {x = e.clientX; y = e.clientY; document.documentElement.classList.add('cursor-on');}, {passive: true});
+            document.addEventListener('mouseleave', function () {document.documentElement.classList.remove('cursor-on');});
+            document.addEventListener('mousedown', function () {ring.classList.add('is-down');});
+            document.addEventListener('mouseup', function () {ring.classList.remove('is-down');});
+            document.addEventListener('mouseover', function (e) {ring.classList.toggle('is-hover', !!e.target.closest('a, button, input, select, textarea, [data-act]'));});
+            (function loop() {
+                rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;                           // ring eases toward the dot
+                dot.style.transform = 'translate(' + x + 'px,' + y + 'px)'; ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+                requestAnimationFrame(loop);
+            })();
+
+            /* 3. Magnetic buttons */
+            document.addEventListener('mousemove', function (e) {
+                document.querySelectorAll('.magnetic').forEach(function (el) {
+                    const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+                    const near = Math.abs(dx) < r.width / 2 + 30 && Math.abs(dy) < r.height / 2 + 30;
+                    el.style.setProperty('--mx', near ? dx * 0.22 + 'px' : '0px'); el.style.setProperty('--my', near ? dy * 0.3 + 'px' : '0px');
+                });
+            }, {passive: true});
+            document.querySelectorAll('.hero-btn, .cta-btn, .icon-btn').forEach(function (el) {el.classList.add('magnetic');});
+
+            /* 4. Card tilt (delegated, so it keeps working when products re-render) */
+            const grid = document.getElementById('productGrid');
+            if (grid) {
+                grid.addEventListener('mousemove', function (e) {
+                    const c = e.target.closest('.card'); if (!c) return;
+                    const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+                    c.classList.add('is-tilting');
+                    c.style.transform = 'perspective(800px) rotateX(' + (-py * 7) + 'deg) rotateY(' + (px * 9) + 'deg) translateY(-5px)';
+                });
+                grid.addEventListener('mouseout', function (e) {
+                    const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) {c.style.transform = ''; c.classList.remove('is-tilting');}
+                });
+            }
+
+            /* 5. Hero spotlight + parallax */
+            const hero = document.querySelector('.demo-hero'), img = hero && hero.querySelector('.hero-image img');
+            if (hero) {
+                const spot = document.createElement('div'); spot.className = 'hero-spot'; hero.append(spot);
+                hero.addEventListener('mousemove', function (e) {
+                    const r = hero.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+                    spot.style.setProperty('--sx', (px + .5) * 100 + '%'); spot.style.setProperty('--sy', (py + .5) * 100 + '%');
+                    if (img) img.style.translate = (-px * 18) + 'px ' + (-py * 12) + 'px';       // `translate` is separate from the zoom animation's `transform`
+                });
+                hero.addEventListener('mouseleave', function () {if (img) img.style.translate = '';});
+            }
+        })();
+    </script>
+</body>
+
+</html>

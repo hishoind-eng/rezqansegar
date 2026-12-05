@@ -1,0 +1,508 @@
+ :root {
+     /* Brand colours taken from the Rezqan Segar logo */
+     --navy: #0F3557;
+     /* main brand colour */
+     --navy2: #0A2540;
+     /* darker navy for bars / footer */
+     --red: #D62B20;
+     /* buttons, highlights, badges */
+     --cream: #F4ECCB;
+     /* accents on dark backgrounds */
+     --bg: #FBF8F0;
+     /* page background */
+     --ink: #12263A;
+     /* body text */
+     --line: #E6DFCB;
+     /* borders */
+     --soft: #F3EFE3;
+     /* hover / soft fills */
+
+     --font-body: Georgia, 'Times New Roman', serif;
+     --font-ui: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+     --nav-h: 78px;
+     /* navbar height (shrinks on scroll, see navbar.css) */
+ }
+
+
+ @media(prefers-color-scheme:dark) {
+     :root:not([data-theme=light]) {
+         --bg: #0B1826;
+         --card: #122338;
+         --ink: #F1EAD2;
+         --mute: #A9B4C0;
+         --line: #243A52;
+         --soft: #16293F
+     }
+ }
+
+ /*=== basics ===*/
+ * {
+     box-sizing: border-box;
+     margin: 0
+ }
+
+ html {
+     scroll-behavior: smooth;
+     scroll-padding-top: 90px;
+     height: 100%
+ }
+
+ body {
+     font: 16px/1.6 Georgia, 'Times New Roman', serif;
+     background: var(--bg);
+     color: var(--ink);
+     overflow-x: hidden
+ }
+
+ /*--==== common ===--*/
+ a {
+     color: inherit;
+     text-decoration: none
+ }
+
+ img {
+     width: 100%;
+     height: 100%;
+ }
+
+ p {
+     color: var(--mute);
+ }
+
+ h1,
+ h2,
+ h3 {
+     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif
+ }
+
+ h1,
+ h2,
+ h3 {
+     line-height: 1.15;
+     letter-spacing: .01em;
+     text-transform: uppercase
+ }
+
+
+ /*-- section head -- */
+ .section-head {
+     padding: 72px 0
+ }
+
+ .section-eyebrow {
+     color: var(--red);
+     font: 700 .8rem/1 Arial, sans-serif;
+     letter-spacing: .18em;
+     text-transform: uppercase;
+     margin-bottom: 12px
+ }
+
+ .section-title {
+     color: var(--navy);
+ }
+
+ .section-subtitle {
+     color: var(--mute);
+ }
+
+ /* buttons */
+ /* =========================================================
+                    TOP BAR — slim location / contact strip above the navbar
+        ========================================================= */
+ .topbar {
+     background: var(--navy2);
+     color: #e9e4d0;
+     font: .78rem Arial, sans-serif;
+     padding: 7px 0;
+ }
+
+ .topbar__inner {
+     display: flex;
+     justify-content: space-between;
+     gap: 12px;
+     flex-wrap: wrap;
+ }
+
+ .topbar__info {
+     display: flex;
+     gap: 8px;
+ }
+
+ .topbar__info a:hover {
+     color: #fff;
+     text-decoration: underline;
+ }
+
+ /* On phones keep only the location to stay clean */
+ @media (max-width: 860px) {
+     .topbar__info {
+         display: none;
+     }
+ }
+
+ /* =========================================================
+                    NAVIGATION BAR — sticky header: logo | menu | icons
+        ========================================================= */
+ .navbar {
+     position: sticky;
+     top: 0;
+     z-index: 50;
+     background: #fff;
+     border-bottom: 1px solid var(--line);
+     transition: box-shadow .3s;
+ }
+
+ .navbar.is-scrolled {
+     box-shadow: 0 6px 22px #0f355722;
+ }
+
+ /* class added by navbar.js */
+
+ .navbar__inner {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     gap: 16px;
+     height: var(--nav-h);
+     transition: height .3s;
+ }
+
+ .navbar.is-scrolled .navbar__inner {
+     height: 62px;
+ }
+
+ /* header shrinks on scroll */
+
+ /* Logo: fades/slides in on load, shrinks on scroll */
+ .navbar__logo img {
+     height: 58px;
+     display: block;
+     transition: height .3s;
+     animation: logoIn .8s both;
+ }
+
+ .navbar.is-scrolled .navbar__logo img {
+     height: 46px;
+ }
+
+ @keyframes logoIn {
+     from {
+         opacity: 0;
+         transform: translateX(-14px);
+     }
+ }
+
+ /* Desktop menu with animated red underline */
+ .navbar__menu {
+     display: flex;
+     gap: 26px;
+ }
+
+ .navbar__menu a {
+     position: relative;
+     padding: 6px 0;
+     font-weight: 700;
+     font-size: .9rem;
+     text-transform: uppercase;
+     letter-spacing: .06em;
+     color: var(--navy);
+ }
+
+ .navbar__menu a::after {
+     content: "";
+     position: absolute;
+     left: 0;
+     bottom: 0;
+     height: 2px;
+     width: 0;
+     background: var(--red);
+     transition: width .3s;
+ }
+
+ .navbar__menu a:hover::after {
+     width: 100%;
+ }
+
+ /* Right-hand icon buttons */
+ .navbar__icons {
+     display: flex;
+     gap: 6px;
+ }
+
+ .icon-btn {
+     position: relative;
+     width: 42px;
+     height: 42px;
+     border-radius: 50%;
+     font-size: 1.15rem;
+     color: var(--navy);
+     transition: .2s;
+ }
+
+ .icon-btn:hover {
+     background: var(--soft);
+     transform: scale(1.1);
+ }
+
+ /* Count badge on wishlist / cart */
+ .badge {
+     position: absolute;
+     top: 0;
+     right: 0;
+     min-width: 18px;
+     height: 18px;
+     line-height: 18px;
+     border-radius: 99px;
+     background: var(--red);
+     color: #fff;
+     font: 700 .65rem Arial;
+     text-align: center;
+ }
+
+ .badge.bump {
+     animation: bump .35s;
+ }
+
+ /* micro-animation when count changes */
+ @keyframes bump {
+     50% {
+         transform: scale(1.5);
+     }
+ }
+
+ .navbar__burger {
+     display: none;
+ }
+
+ /* Tablet / mobile: hide menu + extra icons, show hamburger (menu moves to the sidebar) */
+ @media (max-width: 860px) {
+
+     .navbar__menu,
+     .icon-btn--desk {
+         display: none;
+     }
+
+     .navbar__burger {
+         display: block;
+     }
+ }
+
+ /* =========================================================
+   SIDEBAR — off-canvas mobile menu (logo, links, icons)
+   ========================================================= */
+ .sidebar-overlay {
+     position: fixed;
+     inset: 0;
+     background: #0a2540b0;
+     z-index: 90;
+ }
+
+ .sidebar-overlay[hidden] {
+     display: none;
+ }
+
+ .sidebar {
+     position: fixed;
+     top: 0;
+     left: 0;
+     z-index: 100;
+     width: min(320px, 86vw);
+     height: 100%;
+     background: var(--bg);
+     display: flex;
+     flex-direction: column;
+     padding: 20px;
+     transform: translateX(-105%);
+     transition: transform .35s ease;
+     box-shadow: 10px 0 40px #0005;
+ }
+
+ .sidebar.is-open {
+     transform: translateX(0);
+ }
+
+ /* class toggled by sidebar.js */
+
+ .sidebar__head {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     margin-bottom: 18px;
+ }
+
+ .sidebar__logo img {
+     height: 50px;
+     display: block;
+ }
+
+ .sidebar__close {
+     width: 40px;
+     height: 40px;
+     border-radius: 50%;
+     background: var(--soft);
+     font-size: 1.6rem;
+ }
+
+ /* Menu links */
+ .sidebar__menu {
+     display: flex;
+     flex-direction: column;
+     flex: 1;
+     overflow-y: auto;
+ }
+
+ .sidebar__menu a {
+     padding: 14px 6px;
+     border-bottom: 1px solid var(--line);
+     font-weight: 700;
+     text-transform: uppercase;
+     letter-spacing: .06em;
+     color: var(--navy);
+     transition: .2s;
+ }
+
+ .sidebar__menu a:hover {
+     color: var(--red);
+     padding-left: 14px;
+ }
+
+ /* Icon shortcuts at the bottom */
+ .sidebar__icons {
+     display: grid;
+     grid-template-columns: repeat(3, 1fr);
+     gap: 8px;
+     padding-top: 16px;
+ }
+
+ .sidebar__icon {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 2px;
+     padding: 12px 4px;
+     border-radius: 14px;
+     background: #fff;
+     border: 1px solid var(--line);
+     font-size: 1.3rem;
+     color: var(--navy);
+ }
+
+ .sidebar__icon span {
+     font-size: .72rem;
+     font-weight: 700;
+     text-transform: uppercase;
+     letter-spacing: .05em;
+ }
+
+ .sidebar__icon:hover {
+     border-color: var(--red);
+     color: var(--red);
+ }
+
+ body.no-scroll {
+     overflow: hidden;
+ }
+
+ /*--=== top bar ===--*
+ .top {
+     background: var(--navy2);
+     color: #e9e4d0;
+     font: .78rem Arial, sans-serif;
+     padding: 7px 0
+ }
+
+ .top .wrap {
+     display: flex;
+     justify-content: space-between;
+     gap: 12px;
+     flex-wrap: wrap
+ }
+
+ /*--==== nav bar ===--*
+ /*--logo--*
+ .logo img {
+     height: 58px;
+     display: block;
+     transition: .3s;
+     animation: in .8s both;
+     height: 46px
+ }
+
+ @keyframes in {
+     from {
+         opacity: 0;
+         transform: translateX(-14px)
+     }
+ }
+
+ /*-- nav menu --*
+ .nav-bar {
+     position: sticky;
+     top: 0;
+     z-index: 50;
+     background: #fff;
+     border-bottom: 1px solid var(--line);
+     transition: box-shadow .3s;
+     box-shadow: 0 6px 22px #0f355722;
+ }
+
+ .wrap {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     gap: 16px;
+     height: 78px;
+     transition: height .3s
+ }
+
+ nav {
+     display: flex;
+     gap: 26px;
+     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif
+ }
+
+ nav a {
+     position: relative;
+     font-weight: 700;
+     font-size: .9rem;
+     text-transform: uppercase;
+     letter-spacing: .06em;
+     color: var(--navy);
+     padding: 6px 0
+ }
+
+ nav a:after {
+     content: "";
+     position: absolute;
+     left: 0;
+     bottom: 0;
+     height: 2px;
+     width: 0;
+     background: var(--red);
+     transition: .3s
+ }
+
+ nav a:hover:after {
+     width: 100%
+ }
+
+ /*--icons buttons --*
+ .icons {
+     display: flex;
+     gap: 6px
+ }
+
+ .icons button {
+     position: relative;
+     width: 42px;
+     height: 42px;
+     border-radius: 50%;
+     font-size: 1.15rem;
+     color: var(--navy);
+     transition: .2s
+ }
+
+ .icons button:hover {
+     background: var(--soft);
+     transform: scale(1.1)
+ }
