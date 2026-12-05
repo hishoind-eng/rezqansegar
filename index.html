@@ -1041,7 +1041,7 @@
             margin-top: 30px;
         }
 
-        /* Shared pill buttons */
+        /* Shared pill buttons *
         .shop-btn {
             display: inline-block;
             padding: 12px 24px;
@@ -1085,7 +1085,7 @@
         .shop-btn--ghost:hover {
             background: var(--navy);
             color: #fff;
-        }
+        }---*/
 
         /* ---------- 3. Filter panel: sticky card that collapses smoothly ---------- */
         .filters {
@@ -1241,7 +1241,7 @@
             flex: 1;
         }
 
-        /* Wishlist heart (top-right of image) with pop animation */
+        /* Wishlist heart (top-right of image) with pop animation *
         .heart {
             position: absolute;
             top: 10px;
@@ -1269,7 +1269,7 @@
             40% {
                 transform: scale(1.5);
             }
-        }
+        }--*/
 
         /* Quick View pill slides up on hover */
         .quickview {
@@ -1292,7 +1292,7 @@
             transform: translate(-50%, 0);
         }
 
-        /* ---------- 5. Sold-out state: dark overlay + muted text ---------- */
+        /* ---------- 5. Sold-out state: dark overlay + muted text ---------- *
         .card.is-soldout .card__img::after {
             content: "SOLD OUT";
             position: absolute;
@@ -1318,7 +1318,7 @@
             font-family: Arial, sans-serif;
         }
 
-        /* Loading skeleton shown for a moment before products appear */
+        /* Loading skeleton shown for a moment before products appear *
         .skeleton {
             height: 300px;
             border-radius: 20px;
@@ -1331,7 +1331,7 @@
             to {
                 background-position: -200%;
             }
-        }
+        }---*/
 
         /* ---------- 6. Toast notifications ---------- */
         .toasts {
@@ -1539,6 +1539,7 @@
                 line-height: 1.7;
             }
         }
+
         footer {
             background: var(--navy2);
             color: #cfd9e4;
@@ -3235,11 +3236,11 @@
                 Later you can add  image: 'assets/images/products/xyz.jpg'  and show it in shop.js.
          ========================================================= */
         window.PRODUCTS = [
-            {id: 1, image: 'assets/images/products/meet-1.png', name: 'Premium Beef Tenderloin', category: 'Premium Cuts', weight: 500, price: 89, rating: 4.9, reviews: 214, inStock: true, order: 1},
+            {id: 1, image: 'assets/images/cta-img.jpeg', name: 'Premium Beef Tenderloin', category: 'Premium Cuts', weight: 500, price: 89, rating: 4.9, reviews: 214, inStock: true, order: 1},
             {id: 2, image: 'assets/images/products/beef -keema.jpeg', name: 'Boneless Beef Sirloin', category: 'Boneless', weight: 500, price: 62, rating: 4.7, reviews: 128, inStock: true, order: 2},
             {id: 3, image: 'assets/images/products/liver.jpeg', name: 'Beef Ribeye Steak', category: 'Premium Cuts', weight: 500, price: 78, rating: 4.8, reviews: 176, inStock: true, order: 3},
             {id: 4, image: 'assets/images/products/bones-1.png', name: 'Bone-in Beef Short Ribs', category: 'Bone-in', weight: 1000, price: 72, rating: 4.6, reviews: 92, inStock: true, order: 4},
-            {id: 5, image: 'assets/images/products/meet-1.png', name: 'Fresh Minced Beef', category: 'Minced', weight: 500, price: 34, rating: 4.5, reviews: 310, inStock: true, order: 5},
+            {id: 5, image: 'assets/images/cta-img.jpeg', name: 'Fresh Minced Beef', category: 'Minced', weight: 500, price: 34, rating: 4.5, reviews: 310, inStock: true, order: 5},
             {id: 6, image: 'assets/images/products/liver.jpeg', name: 'Beef Liver', category: 'Liver & Offal', weight: 500, price: 22, rating: 4.4, reviews: 64, inStock: true, order: 6},
             {id: 7, image: 'assets/images/products/bones-1.png', name: 'Beef Brisket', category: 'Bone-in', weight: 1000, price: 58, rating: 4.7, reviews: 81, inStock: false, order: 7},
             {id: 8, image: 'assets/images/products/liver.jpeg', name: 'Beef Striploin', category: 'Boneless', weight: 250, price: 45, rating: 4.8, reviews: 140, inStock: true, order: 8}
@@ -3319,11 +3320,11 @@
             function cardHtml(p) {
                 const wished = state.wishlist.has(p.id);
                 const action = p.inStock
-                    ? '<button class="shop-btn shop-btn--red" data-act="add">Add to Cart</button>'
-                    : '<button class="shop-btn shop-btn--navy" data-act="notify">Notify Me</button>';
-                return '<article class="card' + (p.inStock ? '' : ' is-soldout') + '" data-id="' + p.id + '">' +
+                    ? '<button class="shop-btn shop-btn--red" data-act="add"></button>'
+                    : '<button class="shop-btn shop-btn--navy" data-act="notify"></button>';
+                return '<article class="card' + (p.inStock ? '' : ' is-soldout') + '" data-id="' + p.id + '">' + 
                     '<button class="heart' + (wished ? ' is-on' : '') + '" data-act="wish" aria-pressed="' + wished + '" aria-label="' + (wished ? 'Remove from' : 'Add to') + ' wishlist">' + (wished ? '❤️' : '♡') + '</button>' +
-                    '<div class="card__img" data-act="view">' + imageHtml(p) + '<span class="quickview">Quick View</span></div>' +
+                    '<div class="card__img" data-act="view">' + imageHtml(p) + '<span class="quickview"></span></div>' +
                     '<div class="card__body"><h3 class="card__name">' + esc(p.name) + '</h3>' +
                     '<span class="card__meta">' + esc(p.category) + ' · ' + kg(p.weight) + '</span>' +
                     '<span class="card__rating" aria-label="Rating ' + p.rating + ' out of 5">' + stars(p.rating) + ' <small>' + p.rating + ' (' + p.reviews + ')</small></span>' +
