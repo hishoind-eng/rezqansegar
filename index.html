@@ -1173,8 +1173,8 @@
 
         .card__img {
             position: relative;
-            aspect-ratio: 4/3;
-            background: var(--soft);
+            aspect-ratio: 4/4;
+            background: black;
             cursor: pointer;
         }
 
@@ -3171,14 +3171,15 @@
         (function () {
             'use strict';
             const CATEGORIES = [
+                /*search- box*/
                 {name: 'Fresh Beef', desc: 'Daily fresh', category: '', image: 'assets/images/products/meet-1.png'},
-                {name: 'Boneless Beef', desc: 'No bones, ready', category: 'Boneless', image: 'assets/images/products/beef -keema.jpeg'},
+                {name: 'Boneless Beef', desc: 'No bones, ready', category: 'Boneless', image: 'assets/images/products/keema.png'},
                 {name: 'Bone-in Beef', desc: 'On the bone', category: 'Bone-in', image: 'assets/images/products/bones-1.png'},
-                {name: 'Premium Cuts', desc: 'Chef selection', category: 'Premium Cuts', image: 'assets/images/products/beef -keema.jpeg'},
-                {name: 'Tenderloin', desc: 'Tender & lean', query: 'tenderloin', image: 'assets/images/products/liver.jpeg'},
+                {name: 'Premium Cuts', desc: 'Chef selection', category: 'Premium Cuts', image: 'assets/images/products/keema.png'},
+                {name: 'Tenderloin', desc: 'Tender & lean', query: 'tenderloin', image: 'assets/images/products/liver-1.png'},
                 {name: 'Beef Ribs', desc: 'Rich and meaty', query: 'ribs', image: 'assets/images/products/meet-1.png'},
-                {name: 'Minced Beef', desc: 'Fresh ground', category: 'Minced', image: 'assets/images/products/beef -keema.jpeg'},
-                {name: 'Liver & Offal', desc: 'Nutrient dense', category: 'Liver & Offal', image: 'assets/images/products/liver.jpeg'},
+                {name: 'Minced Beef', desc: 'Fresh ground', category: 'Minced', image: 'assets/images/products/keema.png'},
+                {name: 'Liver & Offal', desc: 'Nutrient dense', category: 'Liver & Offal', image: 'assets/images/products/liver-1.png'},
                 {name: 'Wholesale', desc: 'Bulk supply', goto: '#contact', image: 'assets/images/products/meet-1.png'},
                 {name: 'Live Cattle', desc: 'Farm direct', goto: '#contact', image: 'assets/images/products/bones-1.png'}
             ];
@@ -3230,20 +3231,20 @@
                 location.hash = '#shop';                                           // scroll to the products
             });
         })();
-        /*---add to cart -product--*/
+        /*---add to cart -product  main --*/
         /* =========================================================
                     PRODUCT DATA — edit this file to add / change products.
                 Later you can add  image: 'assets/images/products/xyz.jpg'  and show it in shop.js.
          ========================================================= */
         window.PRODUCTS = [
             {id: 1, image: 'assets/images/cta-img.jpeg', name: 'Premium Beef Tenderloin', category: 'Premium Cuts', weight: 500, price: 89, rating: 4.9, reviews: 214, inStock: true, order: 1},
-            {id: 2, image: 'assets/images/products/beef -keema.jpeg', name: 'Boneless Beef Sirloin', category: 'Boneless', weight: 500, price: 62, rating: 4.7, reviews: 128, inStock: true, order: 2},
-            {id: 3, image: 'assets/images/products/liver.jpeg', name: 'Beef Ribeye Steak', category: 'Premium Cuts', weight: 500, price: 78, rating: 4.8, reviews: 176, inStock: true, order: 3},
+            {id: 2, image: 'assets/images/products/keema.png', name: 'Boneless Beef Sirloin', category: 'Boneless', weight: 500, price: 62, rating: 4.7, reviews: 128, inStock: true, order: 2},
+            {id: 3, image: 'assets/images/products/liver-1.png', name: 'Beef Ribeye Steak', category: 'Premium Cuts', weight: 500, price: 78, rating: 4.8, reviews: 176, inStock: true, order: 3},
             {id: 4, image: 'assets/images/products/bones-1.png', name: 'Bone-in Beef Short Ribs', category: 'Bone-in', weight: 1000, price: 72, rating: 4.6, reviews: 92, inStock: true, order: 4},
             {id: 5, image: 'assets/images/cta-img.jpeg', name: 'Fresh Minced Beef', category: 'Minced', weight: 500, price: 34, rating: 4.5, reviews: 310, inStock: true, order: 5},
-            {id: 6, image: 'assets/images/products/liver.jpeg', name: 'Beef Liver', category: 'Liver & Offal', weight: 500, price: 22, rating: 4.4, reviews: 64, inStock: true, order: 6},
+            {id: 6, image: 'assets/images/products/liver-1.png', name: 'Beef Liver', category: 'Liver & Offal', weight: 500, price: 22, rating: 4.4, reviews: 64, inStock: true, order: 6},
             {id: 7, image: 'assets/images/products/bones-1.png', name: 'Beef Brisket', category: 'Bone-in', weight: 1000, price: 58, rating: 4.7, reviews: 81, inStock: false, order: 7},
-            {id: 8, image: 'assets/images/products/liver.jpeg', name: 'Beef Striploin', category: 'Boneless', weight: 250, price: 45, rating: 4.8, reviews: 140, inStock: true, order: 8}
+            {id: 8, image: 'assets/images/products/liver-1.png', name: 'Beef Striploin', category: 'Boneless', weight: 250, price: 45, rating: 4.8, reviews: 140, inStock: true, order: 8}
         ];
 
         /*----shop --- */
